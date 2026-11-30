@@ -12,8 +12,6 @@
 #include "Butterfly.h"
 #include "InfoBar.h"
 
-#include "gameStateMachine.h"
-
 using namespace std;
 
 // Constantes
@@ -91,42 +89,49 @@ Game::~Game() {
 	SDL_Quit();
 }
 
-//void Game::render() const {
-//	SDL_RenderClear(renderer);
-//
-//	for (SceneObject* rend : _objs) rend->render();
-//
-//	SDL_RenderPresent(renderer);
-//}
+void Game::render() const {
+	SDL_RenderClear(renderer);
 
-//void Game::update(const float delta) {
-//	for (auto updt = _objs.begin(); updt != _objs.end(); ) {
-//		if (!(*updt)->update(delta)) {
-//			delete* updt;
-//			updt = _objs.erase(updt);
-//		}
-//		else updt++;
-//	}
-//
-//	// generación de globos
-//	balElapsed += delta;
-//	if (balElapsed >= balDelay) addRndBalloon();
-//
-//	// comprueba si es el final del juego
-//	if (mustDelBfr <= 0) {
-//		if (nArrows <= 0 || (btflyEndgame && currentBtfly <= 0)) {
-//			exit = true;
-//		}
-//		else if (score >= goal && goalEndgame) {
-//			exit = loadNextLevel();
-//		}
-//	}
-//
-//	lastUpdate = SDL_GetTicks();
-//}
+	GameStateMachine::render();
+
+	//for (SceneObject* rend : _objs) rend->render();
+
+	SDL_RenderPresent(renderer);
+}
+
+void Game::update(const float delta) {
+	GameStateMachine::update(delta);
+	//for (auto updt = _objs.begin(); updt != _objs.end(); ) {
+	//	if (!(*updt)->update(delta)) {
+	//		delete* updt;
+	//		updt = _objs.erase(updt);
+	//	}
+	//	else updt++;
+	//}
+
+	//// generación de globos
+	//balElapsed += delta;
+	//if (balElapsed >= balDelay) addRndBalloon();
+
+	//// comprueba si es el final del juego
+	//if (mustDelBfr <= 0) {
+	//	if (nArrows <= 0 || (btflyEndgame && currentBtfly <= 0)) {
+	//		exit = true;
+	//	}
+	//	else if (score >= goal && goalEndgame) {
+	//		exit = loadNextLevel();
+	//	}
+	//}
+
+	lastUpdate = SDL_GetTicks();
+}
 
 void Game::run() {
+	float currentTime = SDL_GetTicks();
 
+	handleEvents();
+	update(currentTime - lastUpdate);
+	render();
 
 	//// bucle principal del juego
 	//while (!exit) { 
@@ -144,29 +149,31 @@ void Game::run() {
 	//std::cout << std::format("FINAL TOTAL SCORE: {}\n", totalScore + score);
 }
 
-//void Game::handleEvents() {
-//	SDL_Event event;
-//
-//	 Only quit is handled directly, everything else is delegated
-//	while (SDL_PollEvent(&event)) {
-//		if (event.type == SDL_EVENT_QUIT)
-//			exit = true;
-//
-//		if (event.type == SDL_EVENT_KEY_DOWN && event.key.mod & SDL_KMOD_CTRL) {
-//			switch (event.key.key)
-//			{
-//			case SDLK_O:
-//				loadGame();
-//				break;
-//			case SDLK_S:
-//				saveGame();
-//				break;
-//			}
-//		}
-//
-//		bow->handleEvent(event);
-//	}
-//}
+void Game::handleEvents() {
+	SDL_Event event;
+
+	// Only quit is handled directly, everything else is delegated
+	while (SDL_PollEvent(&event)) {
+		if (event.type == SDL_EVENT_QUIT)
+			exit = true;
+
+		GameStateMachine::handleEvent(event);
+
+		//if (event.type == SDL_EVENT_KEY_DOWN && event.key.mod & SDL_KMOD_CTRL) {
+		//	switch (event.key.key)
+		//	{
+		//	case SDLK_O:
+		//		loadGame();
+		//		break;
+		//	case SDLK_S:
+		//		saveGame();
+		//		break;
+		//	}
+		//}
+
+		//bow->handleEvent(event);
+	}
+}
 
 //bool Game::checkCollision(const Rectangle& rect){
 //	for (auto* col : _objs) if (col->hit(rect)) return true;

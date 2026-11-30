@@ -8,6 +8,8 @@
 #include <random>
 #include <list>
 #include "rectangle.h"
+#include "gameStateMachine.h"
+
 
 // Declaraciones anticipadas
 class Texture;
@@ -17,7 +19,7 @@ class Texture;
 /**
  * Clase principal del juego.
  */
-class Game
+class Game : private GameStateMachine
 {
 public:
 	// Número de actualizaciones por segundo
@@ -63,9 +65,9 @@ private:
 	SDL_Renderer* renderer;
 	std::array<Texture*, NUM_TEXTURES> textures;
 
-	//void render() const;
-	//void update(const float delta);
-	//void handleEvents();
+	void render() const;
+	void update(const float delta);
+	void handleEvents();
 
 	//void addRndBalloon();
 	//void addRndButterfly();
@@ -75,8 +77,8 @@ private:
 
 	//void saveGame();
 	//void loadGame();
-	//
-	//bool exit;
+
+	bool exit;
 
 	//// Atributos del juego
 	//int nArrows = 7,
@@ -92,7 +94,7 @@ private:
 	//
 	//// Variables internas
 	//std::mt19937_64 rndGenerator;
-	//float lastUpdate;
+	float lastUpdate;
 	//float balElapsed;
 	//int mustDelBfr; // cuenta el numero de objetos que tienen que destruirse antes de terminar la partida
 	//int currentBtfly; // cuenta el numero de mariposas presentes, si llega a cero y la configuracion lo indica termina la partida 
