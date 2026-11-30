@@ -15,7 +15,7 @@ public:
 	virtual void update(float delta);
 	virtual void handleEvent(const SDL_Event& event);
 
-	const Game* getGame() { return game; };
+	Game* getGame() { return game; };
 
 protected:
 	std::list<GameObject*> _gameObjects;
