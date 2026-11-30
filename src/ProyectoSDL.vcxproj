@@ -103,6 +103,8 @@
     <ClCompile Include="Bow.cpp" />
     <ClCompile Include="Butterfly.cpp" />
     <ClCompile Include="game.cpp" />
+    <ClCompile Include="GameState.cpp" />
+    <ClCompile Include="gameStateMachine.cpp" />
     <ClCompile Include="InfoBar.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MobileObject.cpp" />
@@ -117,6 +119,8 @@
     <ClInclude Include="Butterfly.h" />
     <ClInclude Include="game.h" />
     <ClInclude Include="GameObject.h" />
+    <ClInclude Include="GameState.h" />
+    <ClInclude Include="gameStateMachine.h" />
     <ClInclude Include="InfoBar.h" />
     <ClInclude Include="MobileObject.h" />
     <ClInclude Include="rectangle.h" />
