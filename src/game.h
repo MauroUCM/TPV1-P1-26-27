@@ -11,8 +11,8 @@
 
 // Declaraciones anticipadas
 class Texture;
-class Bow;
-class SceneObject;
+//class Bow;
+//class SceneObject;
 
 /**
  * Clase principal del juego.
@@ -44,96 +44,96 @@ public:
 		NUM_TEXTURES
 	};
 
-	// struct para colores RGB
-	struct RGBColor
-	{
-		int r, g, b;
+	//// struct para colores RGB
+	//struct RGBColor
+	//{
+	//	int r, g, b;
 
-		friend std::ostream& operator<<(std::ostream& out, const RGBColor& rgb) {
-			return out << rgb.r << " " << rgb.g << " " << rgb.b;
-		}
-		friend std::istream& operator>>(std::istream& in, RGBColor& rgb) {
-			in >> rgb.r >> rgb.g >> rgb.b;
-			return in;
-		}
-	};
+	//	friend std::ostream& operator<<(std::ostream& out, const RGBColor& rgb) {
+	//		return out << rgb.r << " " << rgb.g << " " << rgb.b;
+	//	}
+	//	friend std::istream& operator>>(std::istream& in, RGBColor& rgb) {
+	//		in >> rgb.r >> rgb.g >> rgb.b;
+	//		return in;
+	//	}
+	//};
 
 private:
 	SDL_Window* window;
 	SDL_Renderer* renderer;
 	std::array<Texture*, NUM_TEXTURES> textures;
 
-	void render() const;
-	void update(const float delta);
-	void handleEvents();
+	//void render() const;
+	//void update(const float delta);
+	//void handleEvents();
 
-	void addRndBalloon();
-	void addRndButterfly();
+	//void addRndBalloon();
+	//void addRndButterfly();
 
-	void loadFLevel(int level);
-	bool loadNextLevel();
+	//void loadFLevel(int level);
+	//bool loadNextLevel();
 
-	void saveGame();
-	void loadGame();
-	
-	bool exit;
+	//void saveGame();
+	//void loadGame();
+	//
+	//bool exit;
 
-	// Atributos del juego
-	int nArrows = 7,
-		balPoints = 1,
-		goal = 10,
-		curLevel = 0;
-	float balDelay = 500;
-	RGBColor bgcolor = { 44, 168, 94 };
-	long score = 0,
-		totalScore = 0;
-	bool btflyEndgame = false,
-		goalEndgame = true;
-	
-	// Variables internas
-	std::mt19937_64 rndGenerator;
-	float lastUpdate;
-	float balElapsed;
-	int mustDelBfr; // cuenta el numero de objetos que tienen que destruirse antes de terminar la partida
-	int currentBtfly; // cuenta el numero de mariposas presentes, si llega a cero y la configuracion lo indica termina la partida 
+	//// Atributos del juego
+	//int nArrows = 7,
+	//	balPoints = 1,
+	//	goal = 10,
+	//	curLevel = 0;
+	//float balDelay = 500;
+	//RGBColor bgcolor = { 44, 168, 94 };
+	//long score = 0,
+	//	totalScore = 0;
+	//bool btflyEndgame = false,
+	//	goalEndgame = true;
+	//
+	//// Variables internas
+	//std::mt19937_64 rndGenerator;
+	//float lastUpdate;
+	//float balElapsed;
+	//int mustDelBfr; // cuenta el numero de objetos que tienen que destruirse antes de terminar la partida
+	//int currentBtfly; // cuenta el numero de mariposas presentes, si llega a cero y la configuracion lo indica termina la partida 
 
-	// Elementos del juego
-	std::list<SceneObject*> _objs;
-	Bow* bow;
+	//// Elementos del juego
+	//std::list<SceneObject*> _objs;
+	//Bow* bow;
 
 public:
 	Game();
 	~Game();
 
-	// spawnea un arrow
-	void addArrow(const Vector2D<float>& pos);
-
+//	// spawnea un arrow
+//	void addArrow(const Vector2D<float>& pos);
+//
 	// Obtiene una textura por su nombre
 	Texture* getTexture(TextureName name) const;
-
-	// devuelve el numero de flechas restantes
-	const int& getArrows() const { return nArrows; };
-
-	// añade base * mult a la puntuacion
-	void addScore(int base, int mult);
-
-	// resta uno al contador de butterflies
-	void substractBtf() { currentBtfly--; };
-
-	// devuelve el valor en puntos de los globos
-	int getBalPoints() const { return balPoints; };
-
+//
+//	// devuelve el numero de flechas restantes
+//	const int& getArrows() const { return nArrows; };
+//
+//	// añade base * mult a la puntuacion
+//	void addScore(int base, int mult);
+//
+//	// resta uno al contador de butterflies
+//	void substractBtf() { currentBtfly--; };
+//
+//	// devuelve el valor en puntos de los globos
+//	int getBalPoints() const { return balPoints; };
+//
 	// Ejecuta el bucle principal del juego
 	void run();
-
-	// suma 'num' a unclosableObjs
-	void addUnclosable(int num) { mustDelBfr += num; };
-
-	// Comprueba si hay algún objeto colocado en ese rectángulo
-	bool checkCollision(const Rectangle& rect);
-
-	// Genera un int aleatorio
-	int generateRndInt(int min, int max);
+//
+//	// suma 'num' a unclosableObjs
+//	void addUnclosable(int num) { mustDelBfr += num; };
+//
+//	// Comprueba si hay algún objeto colocado en ese rectángulo
+//	bool checkCollision(const Rectangle& rect);
+//
+//	// Genera un int aleatorio
+//	int generateRndInt(int min, int max);
 };
 
 inline Texture*
