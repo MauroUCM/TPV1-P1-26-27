@@ -26,16 +26,16 @@ PlayState::PlayState(Game* gm) : GameState(gm), exit(false) {
 	loadFLevel(1);
 }
 
-PlayState::~PlayState() {
- 	for (GameObject* obj : _gameObjects)
-		delete obj;
-}
+//PlayState::~PlayState() {
+// 	for (GameObject* obj : _gameObjects)
+//		delete obj;
+//}
 
 void PlayState::update(const float delta) {
-	for (auto updt = _objs.begin(); updt != _objs.end(); ) {
+	for (auto updt = _gmObjs.begin(); updt != _gmObjs.end(); ) {
 		if (!(*updt)->update(delta)) {
 			delete* updt;
-			updt = _objs.erase(updt);
+			updt = _gmObjs.erase(updt);
 		}
 		else updt++;
 	}
@@ -65,9 +65,7 @@ void PlayState::update(const float delta) {
 }
 
 void PlayState::render() const {
-
-	for (SceneObject* rend : _objs) rend->render();
-
+	for (auto* rend : _gmObjs) rend->render();
 }
 
 void PlayState::handleEvent(const SDL_Event& event) {
@@ -87,12 +85,12 @@ void PlayState::handleEvent(const SDL_Event& event) {
 }
 
 bool PlayState::checkCollision(const Rectangle& rect) {
-	for (auto* col : _objs) if (col->hit(rect)) return true;
+	for (auto* col : _scObjs) if (col->hit(rect)) return true;
 	return false;
 }
 
 void PlayState::addRndBalloon() {
-	_objs.push_back(new Balloon(
+	_scObjs.push_back(new Balloon(
 		this,
 		Vector2D(
 			(float)std::uniform_int_distribution<int>(Game::WINDOW_WIDTH / 3.0f, Game::WINDOW_WIDTH - BOW_SIZE)(rndGenerator),
@@ -100,25 +98,29 @@ void PlayState::addRndBalloon() {
 		-(float)std::uniform_int_distribution<int>(1, 5)(rndGenerator),
 		std::uniform_int_distribution<int>(0, 6)(rndGenerator)));
 
+	_gmObjs.push_back(_scObjs.back());
 	balElapsed = 0;
 }
 
 void PlayState::addRndButterfly() {
-	_objs.push_back(new Butterfly(
+	_scObjs.push_back(new Butterfly(
 		this,
 		Vector2D(
 			(float)std::uniform_int_distribution<int>(0, Game::WINDOW_WIDTH - BTF_SIZE)(rndGenerator),
 			(float)std::uniform_int_distribution<int>(0, Game::WINDOW_HEIGHT - BTF_SIZE)(rndGenerator))));
+	_gmObjs.push_back(_scObjs.back());
+
 }
 
 void PlayState::addArrow(const Vector2D<float>& pos) {
 	nArrows--;
-	_objs.push_back(new Arrow(this, pos, DEFAULT_ARROW_SPEED));
+	_scObjs.push_back(new Arrow(this, pos, DEFAULT_ARROW_SPEED));
+	_gmObjs.push_back(_scObjs.back());
 }
 
 void PlayState::loadFLevel(int lev) {
-	for (GameObject* go : _objs) delete go;
-	_objs.clear();
+	for (GameObject* go : _scObjs) delete go;
+	_scObjs.clear();
 
 	curLevel = lev;
 	totalScore += score;
@@ -181,9 +183,9 @@ void PlayState::loadFLevel(int lev) {
 			Game::WINDOW_WIDTH / 16,
 			Game::WINDOW_HEIGHT / 2),
 		7.0f);
-	_objs.push_back(bow);
-	_objs.push_back(new InfoBar(this));
-
+	_scObjs.push_back(bow);
+	_gmObjs.push_back(bow);
+	_gmObjs.push_back(new InfoBar(this));
 	for (int i = 0; i < currentBtfly; i++) addRndButterfly();
 }
 
@@ -219,7 +221,7 @@ void PlayState::saveGame() {
 		<< balDelay << " " << bgcolor << " " << score << " " << totalScore << " "
 		<< btflyEndgame << " " << goalEndgame << "\n";
 
-	for (GameObject* sav : _objs) {
+	for (GameObject* sav : _scObjs) {
 		sav->save(savFile);
 	}
 
@@ -230,8 +232,8 @@ void PlayState::saveGame() {
 
 void PlayState::loadGame() {
 	// borrado de los objetos del juego antes de cargar los nuevos
-	for (GameObject* go : _objs) delete go;
-	_objs.clear();
+	for (GameObject* go : _scObjs) delete go;
+	_scObjs.clear();
 
 	// archivo
 	std::ifstream savFile;
@@ -242,7 +244,7 @@ void PlayState::loadGame() {
 		>> score >> totalScore >> btflyEndgame >> goalEndgame;
 
 	// objetos/atributos especiales
-	_objs.push_back(new InfoBar(this));
+	_scObjs.push_back(new InfoBar(this));
 	SDL_SetRenderDrawColor(getGame()->getRenderer(), bgcolor.r, bgcolor.g, bgcolor.b, SDL_ALPHA_OPAQUE);
 
 	char aux;
@@ -269,7 +271,7 @@ void PlayState::loadGame() {
 
 		if (auxObj != nullptr) {
 			auxObj->load(savFile);
-			_objs.push_back(auxObj);
+			_scObjs.push_back(auxObj);
 		}
 	}
 

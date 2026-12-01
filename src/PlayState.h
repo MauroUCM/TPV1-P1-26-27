@@ -6,6 +6,7 @@
 #include <vector>
 #include <random>
 #include <list>
+
 #include "rectangle.h"
 #include "game.h"
 
@@ -37,7 +38,6 @@ public:
 	};
 
 	PlayState(Game* gm);
-	~PlayState() override;
 
 	void render() const override;
 	void update(float delta) override;
@@ -45,9 +45,6 @@ public:
 
 	// spawnea un arrow
 	void addArrow(const Vector2D<float>& pos);
-
-	// Obtiene una textura por su nombre
-	Texture* getTexture(Game::TextureName name) const;
 
 	// devuelve el numero de flechas restantes
 	const int& getArrows() const { return nArrows; };
@@ -102,7 +99,7 @@ private:
 	int currentBtfly; // cuenta el numero de mariposas presentes, si llega a cero y la configuracion lo indica termina la partida 
 
 	// Elementos del juego
-	std::list<SceneObject*> _objs;
+	std::list<SceneObject*> _scObjs;
 	Bow* bow;
 };
 

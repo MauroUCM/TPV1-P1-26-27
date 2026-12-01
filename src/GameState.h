@@ -11,7 +11,7 @@ class GameState
 {
 public:
 	GameState(Game* gm);
-	virtual ~GameState() = default;
+	virtual ~GameState();
 
 	virtual void render() const;
 	virtual void update(float delta);
@@ -20,7 +20,7 @@ public:
 	Game* getGame() const { return game; };
 
 protected:
-	std::list<GameObject*> _gameObjects;
+	std::list<GameObject*> _gmObjs;
 	std::list<EventHandler*> _eventHandlers;
 
 private:

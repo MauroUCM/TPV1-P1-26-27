@@ -6,13 +6,18 @@ GameState::GameState(Game* gm) : game(gm) {
 
 }
 
+GameState::~GameState() {
+	for (GameObject* obj : _gmObjs)
+		delete obj;
+}
+
 void GameState::render() const {
-	for (GameObject* obj : _gameObjects)
+	for (GameObject* obj : _gmObjs)
 		obj->render();
 }
 
 void GameState::update(float delta) {
-	for (GameObject* obj : _gameObjects)
+	for (GameObject* obj : _gmObjs)
 		obj->update(delta);
 }
 
