@@ -19,8 +19,8 @@ enum BtflyAnimnState {
 class Butterfly : public MobileObject
 {
 public:
-	Butterfly(Game* gm);
-	Butterfly(Game* game, Vector2D<float> pos);
+	Butterfly(GameState* gm);
+	Butterfly(GameState* game, Vector2D<float> pos);
 
 	void render() const override;
 	bool update(float delta) override;

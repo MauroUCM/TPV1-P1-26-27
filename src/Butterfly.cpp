@@ -2,11 +2,11 @@
 #include <cmath>
 #include <numbers>
 
-Butterfly::Butterfly(Game* gm) : MobileObject(gm, gm->getTexture(Game::BUTTERFLY)) {}
+Butterfly::Butterfly(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(Game::BUTTERFLY)) {}
 
-Butterfly::Butterfly(Game* game, Vector2D<float> pos)
-	: MobileObject(game, game->getTexture(Game::BUTTERFLY), new Rectangle(pos, BTF_SIZE)) {
-	_speed = _gm->generateRndInt(BTF_MIN_SPEED, BTF_MAX_SPEED) * Game::SPEED_RATIO;
+Butterfly::Butterfly(GameState* gm, Vector2D<float> pos)
+	: MobileObject(gm, gm->getGame()->getTexture(Game::BUTTERFLY), new Rectangle(pos, BTF_SIZE)) {
+	_speed = SceneObject::getState()->generateRndInt(BTF_MIN_SPEED, BTF_MAX_SPEED) * SceneObject::getState()->SPEED_RATIO;
 	changeDirRnd();
 }
 
@@ -44,7 +44,7 @@ bool Butterfly::update(float delta) {
 }
 
 void Butterfly::changeDirRnd() {
-	float ang = _gm->generateRndInt(0, 360) * (std::numbers::pi / 180);
+	float ang = SceneObject::getState()->generateRndInt(0, 360) * (std::numbers::pi / 180);
 	float oldX = _vel.getX();
 
 	_vel = { std::cos(ang), std::sin(ang) };
@@ -56,16 +56,16 @@ void Butterfly::changeDirRnd() {
 		_animFrame = 0;
 	}
 
-	_nextDirChange = _gm->generateRndInt(BTF_MIN_TURN_TIME, BTF_MAX_TURN_TIME);
+	_nextDirChange = SceneObject::getState()->generateRndInt(BTF_MIN_TURN_TIME, BTF_MAX_TURN_TIME);
 	_timeSncLastDirChng = 0;
 }
 
 bool Butterfly::hit(const Rectangle& obj) {
 	if (_rec->hasIntersection(obj) && _alive) {
 		_alive = false;
-		_gm->addScore(BTF_PENALTY, 1);
-		_gm->substractBtf();
-		_vel = { 0.0f, FALL_SPEED * Game::SPEED_RATIO };
+		SceneObject::getState()->addScore(BTF_PENALTY, 1);
+		SceneObject::getState()->substractBtf();
+		_vel = { 0.0f, FALL_SPEED * SceneObject::getState()->SPEED_RATIO };
 	}
 	return false;
 }

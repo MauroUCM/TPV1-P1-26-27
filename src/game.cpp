@@ -38,7 +38,7 @@ constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 };
 
 Game::Game()
-  //: exit(false)
+  : exit(false)
 {
 	// Carga SDL y crea la ventana con su renderizador
 	if (!SDL_Init(SDL_INIT_VIDEO))
@@ -127,11 +127,13 @@ void Game::update(const float delta) {
 }
 
 void Game::run() {
-	float currentTime = SDL_GetTicks();
+	while (!exit) {
+		float currentTime = SDL_GetTicks();
 
-	handleEvents();
-	update(currentTime - lastUpdate);
-	render();
+		handleEvents();
+		update(currentTime - lastUpdate);
+		render();
+	}
 
 	//// bucle principal del juego
 	//while (!exit) { 

@@ -2,12 +2,13 @@
 #include"GameObject.h"
 #include "texture.h"
 #include "rectangle.h"
+#include "PlayState.h"
 
 class SceneObject : public GameObject
 {
 public:
-	SceneObject(Game* gm, Texture* text);
-	SceneObject(Game* gm, Texture* text, Rectangle* rec);
+	SceneObject(GameState* gm, Texture* text);
+	SceneObject(GameState* gm, Texture* text, Rectangle* rec);
 	~SceneObject();
 
 	virtual void render() const override = 0;
@@ -22,4 +23,6 @@ public:
 protected:
 	Rectangle* _rec;
 	Texture* _text;
+
+	PlayState* getState() const { return static_cast<PlayState*>(_gm); };
 };

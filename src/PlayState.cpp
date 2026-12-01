@@ -73,7 +73,7 @@ bool PlayState::checkCollision(const Rectangle& rect) {
 
 void PlayState::addRndBalloon() {
 	_objs.push_back(new Balloon(
-		getGame(),
+		this,
 		Vector2D(
 			(float)std::uniform_int_distribution<int>(Game::WINDOW_WIDTH / 3.0f, Game::WINDOW_WIDTH - BOW_SIZE)(rndGenerator),
 			(float)Game::WINDOW_HEIGHT),
@@ -85,7 +85,7 @@ void PlayState::addRndBalloon() {
 
 void PlayState::addRndButterfly() {
 	_objs.push_back(new Butterfly(
-		getGame(),
+		this,
 		Vector2D(
 			(float)std::uniform_int_distribution<int>(0, Game::WINDOW_WIDTH - BTF_SIZE)(rndGenerator),
 			(float)std::uniform_int_distribution<int>(0, Game::WINDOW_HEIGHT - BTF_SIZE)(rndGenerator))));
@@ -93,7 +93,7 @@ void PlayState::addRndButterfly() {
 
 void PlayState::addArrow(const Vector2D<float>& pos) {
 	nArrows--;
-	_objs.push_back(new Arrow(getGame(), pos, DEFAULT_ARROW_SPEED));
+	_objs.push_back(new Arrow(this, pos, DEFAULT_ARROW_SPEED));
 }
 
 void PlayState::loadFLevel(int lev) {
@@ -156,13 +156,13 @@ void PlayState::loadFLevel(int lev) {
 	//SDL_SetRenderDrawColor(renderer, bgcolor.r, bgcolor.g, bgcolor.b, SDL_ALPHA_OPAQUE);
 
 	// se crean los objetos iniciales del juego
-	bow = new Bow(getGame(),
+	bow = new Bow(this,
 		Vector2D<float>(
 			Game::WINDOW_WIDTH / 16,
 			Game::WINDOW_HEIGHT / 2),
 		7.0f);
 	_objs.push_back(bow);
-	_objs.push_back(new InfoBar(getGame()));
+	_objs.push_back(new InfoBar(this));
 
 	for (int i = 0; i < currentBtfly; i++) addRndButterfly();
 }
@@ -222,7 +222,7 @@ void PlayState::loadGame() {
 		>> score >> totalScore >> btflyEndgame >> goalEndgame;
 
 	// objetos/atributos especiales
-	_objs.push_back(new InfoBar(getGame()));
+	_objs.push_back(new InfoBar(this));
 	//SDL_SetRenderDrawColor(renderer, bgcolor.r, bgcolor.g, bgcolor.b, SDL_ALPHA_OPAQUE);
 
 	char aux;
@@ -230,17 +230,17 @@ void PlayState::loadGame() {
 	while (savFile >> aux) {
 		switch (aux) {
 		case 'B':	// Bow
-			bow = new Bow(getGame());
+			bow = new Bow(this);
 			auxObj = bow;
 			break;
 		case 'U':	// Butterfly
-			auxObj = new Butterfly(getGame());
+			auxObj = new Butterfly(this);
 			break;
 		case 'A':	// Arrow
-			auxObj = new Arrow(getGame());
+			auxObj = new Arrow(this);
 			break;
 		case 'L':	// Balloon
-			auxObj = new Balloon(getGame());
+			auxObj = new Balloon(this);
 			break;
 		default:
 			auxObj = nullptr;

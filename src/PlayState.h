@@ -7,6 +7,7 @@
 #include <random>
 #include <list>
 #include "rectangle.h"
+#include "game.h"
 
 // Declaraciones anticipadas
 class Texture;

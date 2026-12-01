@@ -1,8 +1,8 @@
 #include "SceneObject.h"
 
-SceneObject::SceneObject(Game* gm, Texture* text) : GameObject(gm), _text(text) {};
+SceneObject::SceneObject(GameState* gm, Texture* text) : GameObject(gm), _text(text) {};
 
-SceneObject::SceneObject(Game* gm, Texture* text, Rectangle* rec) 
+SceneObject::SceneObject(GameState* gm, Texture* text, Rectangle* rec)
 	: GameObject(gm), _rec(rec), _text(text) {
 
 }

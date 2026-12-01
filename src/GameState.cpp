@@ -1,4 +1,6 @@
 #include "GameState.h"
+#include "GameObject.h"
+#include "game.h"
 
 GameState::GameState() {
 

@@ -1,10 +1,10 @@
 #include "Balloon.h"
 
-Balloon::Balloon(Game* gm) : MobileObject(gm, gm->getTexture(Game::BALLOONS)) {}
+Balloon::Balloon(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(Game::BALLOONS)) {}
 
-Balloon::Balloon(Game* gm, Vector2D<float> pos, float speed, int color)
-	: MobileObject(gm, gm->getTexture(Game::BALLOONS), new Rectangle(pos, BALLOON_SIZE), 
-		Vector2D(0.0f, 1.0f)* (speed* Game::SPEED_RATIO)), _color(color) {
+Balloon::Balloon(GameState* gm, Vector2D<float> pos, float speed, int color)
+	: MobileObject(gm, gm->getGame()->getTexture(Game::BALLOONS), new Rectangle(pos, BALLOON_SIZE),
+		Vector2D(0.0f, 1.0f)* (speed* SceneObject::getState()->SPEED_RATIO)), _color(color) {
 
 }
 

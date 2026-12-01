@@ -1,5 +1,6 @@
 #pragma once
-#include "game.h"
+#include <iostream>
+#include "gameState.h"
 
 class GameObject
 {
@@ -12,7 +13,7 @@ public:
 	virtual void load(std::istream& in) = 0;
 
 protected:
-	GameObject(Game* gm) : _gm(gm) {};
+	GameObject(GameState* gm) : _gm(gm) {};
 
-	Game* _gm;
+	GameState* _gm;
 };

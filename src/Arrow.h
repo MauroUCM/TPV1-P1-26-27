@@ -6,8 +6,8 @@ constexpr int ARROW_SIZE = 20;
 class Arrow : public MobileObject
 {
 public:
-	Arrow(Game* gm);
-	Arrow(Game* game, Vector2D<float> pos, float speed);
+	Arrow(GameState* gm);
+	Arrow(GameState* game, Vector2D<float> pos, float speed);
 	~Arrow();
 
 	void render() const override;

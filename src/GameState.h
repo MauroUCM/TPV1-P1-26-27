@@ -1,9 +1,11 @@
 #pragma once
-#include "game.h"
-#include "GameObject.h"
+#include <list>
+#include <SDL3/SDL.h>
 
 // anticipadas
 class EventHandler;
+class GameObject;
+class Game;
 
 class GameState
 {
@@ -15,7 +17,7 @@ public:
 	virtual void update(float delta);
 	virtual void handleEvent(const SDL_Event& event);
 
-	Game* getGame() { return game; };
+	Game* getGame() const { return game; };
 
 protected:
 	std::list<GameObject*> _gameObjects;

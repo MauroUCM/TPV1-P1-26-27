@@ -1,8 +1,8 @@
 #include "MobileObject.h"
 
-MobileObject::MobileObject(Game* gm, Texture* text) : SceneObject(gm, text) {}
+MobileObject::MobileObject(GameState* gm, Texture* text) : SceneObject(gm, text) {}
 
-MobileObject::MobileObject(Game* gm, Texture* text, Rectangle* rec, Vector2D<float> vel)
+MobileObject::MobileObject(GameState* gm, Texture* text, Rectangle* rec, Vector2D<float> vel)
 : SceneObject(gm, text, rec), _vel(vel) {
 
 }

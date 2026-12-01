@@ -1,9 +1,9 @@
 #include "Bow.h"
 
-Bow::Bow(Game* gm) : MobileObject(gm, gm->getTexture(Game::BOW)) {}
+Bow::Bow(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(Game::BOW)) {}
 
-Bow::Bow(Game* game, Vector2D<float> pos, float speed)
-	:  MobileObject(game, game->getTexture(Game::BOW), new Rectangle(pos, BOW_SIZE)), _speed(speed * Game::SPEED_RATIO) {
+Bow::Bow(GameState* gm, Vector2D<float> pos, float speed)
+	:  MobileObject(gm, gm->getGame()->getTexture(Game::BOW), new Rectangle(pos, BOW_SIZE)), _speed(speed* SceneObject::getState()->SPEED_RATIO) {
 	_armed = false;
 }
 
@@ -41,7 +41,7 @@ void Bow::handleEvent(const SDL_Event& event) {
 			if (_rec->getTopLeftCorner().getY() > 0) _vel.setY(-_speed);
 			break;
 		case SDLK_LEFT:
-			if(_gm->getArrows() > 0) _armed = true;
+			if(SceneObject::getState()->getArrows() > 0) _armed = true;
 			break;
 		case SDLK_RIGHT:
 			shoot();
@@ -67,7 +67,7 @@ void Bow::handleEvent(const SDL_Event& event) {
 void Bow::shoot() {
 	if (_armed) {
 		_armed = false;
-		_gm->addArrow(_rec->getTopLeftCorner() + Vector2D(0.0f, (float)BOW_SIZE / 2));
+		SceneObject::getState()->addArrow(_rec->getTopLeftCorner() + Vector2D(0.0f, (float)BOW_SIZE / 2));
 	}
 }
 
