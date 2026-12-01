@@ -29,7 +29,7 @@ PlayState::PlayState(Game* gm) : GameState(gm), exit(false) {
 }
 
 PlayState::~PlayState() {
-	for (GameObject* obj : _gameObjects)
+ 	for (GameObject* obj : _gameObjects)
 		delete obj;
 }
 
@@ -73,6 +73,18 @@ void PlayState::render() const {
 }
 
 void PlayState::handleEvent(const SDL_Event& event) {
+	if (event.type == SDL_EVENT_KEY_DOWN && event.key.mod & SDL_KMOD_CTRL) {
+		switch (event.key.key)
+		{
+		case SDLK_O:
+			loadGame();
+			break;
+		case SDLK_S:
+			saveGame();
+			break;
+		}
+	}
+
 	bow->handleEvent(event);
 }
 
@@ -251,7 +263,7 @@ void PlayState::loadGame() {
 
 	// objetos/atributos especiales
 	_objs.push_back(new InfoBar(this));
-	//SDL_SetRenderDrawColor(renderer, bgcolor.r, bgcolor.g, bgcolor.b, SDL_ALPHA_OPAQUE);
+	SDL_SetRenderDrawColor(getGame()->getRenderer(), bgcolor.r, bgcolor.g, bgcolor.b, SDL_ALPHA_OPAQUE);
 
 	char aux;
 	SceneObject* auxObj;

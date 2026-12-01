@@ -141,21 +141,6 @@ void Game::run() {
 		update(currentTime - lastUpdate);
 		render();
 	}
-
-	//// bucle principal del juego
-	//while (!exit) { 
-	//	float currentTime = SDL_GetTicks();
-
-	//	handleEvents();
-	//	update(currentTime - lastUpdate);
-	//	render();
-
-	//	float elapsedRun = SDL_GetTicks() - currentTime;
-	//	if (elapsedRun < FRAME_PERIOD) SDL_Delay(FRAME_PERIOD - elapsedRun);
-	//}
-
-	//std::cout << std::format("You got up to level {}!\n", curLevel);
-	//std::cout << std::format("FINAL TOTAL SCORE: {}\n", totalScore + score);
 }
 
 void Game::handleEvents() {
