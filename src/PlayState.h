@@ -36,8 +36,8 @@ public:
 		}
 	};
 
-	PlayState();
-	~PlayState();
+	PlayState(Game* gm);
+	~PlayState() override;
 
 	void render() const override;
 	void update(float delta) override;

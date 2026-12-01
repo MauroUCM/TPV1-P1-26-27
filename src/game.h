@@ -10,7 +10,6 @@
 #include "rectangle.h"
 #include "gameStateMachine.h"
 
-
 // Declaraciones anticipadas
 class Texture;
 //class Bow;
@@ -45,6 +44,10 @@ public:
 		BUTTERFLY,
 		NUM_TEXTURES
 	};
+
+	using GameStateMachine::pushState;
+	using GameStateMachine::popState;
+	using GameStateMachine::replaceState;
 
 	//// struct para colores RGB
 	//struct RGBColor

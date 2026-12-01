@@ -2,7 +2,7 @@
 #include "GameObject.h"
 #include "game.h"
 
-GameState::GameState() {
+GameState::GameState(Game* gm) : game(gm) {
 
 }
 

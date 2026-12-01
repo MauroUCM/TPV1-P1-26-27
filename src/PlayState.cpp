@@ -17,12 +17,20 @@ constexpr const char* IMAGE_ROOT = "../assets/images/";
 constexpr const char* LEVEL_ROOT = "../assets/levels/";
 constexpr const char* SAVE_LOC = "../saved.txt";
 
-PlayState::PlayState() : GameState(){
+PlayState::PlayState(Game* gm) : GameState(gm), exit(false) {
+	// Inicializacion de variables internas
+	rndGenerator = std::mt19937_64(std::random_device()());
+	lastUpdate = SDL_GetTicks();
+	balElapsed = 0;
+	mustDelBfr = 0;
 
+	// Lectura del archivo y carga el nivel
+	loadFLevel(1);
 }
 
 PlayState::~PlayState() {
-
+	for (GameObject* obj : _gameObjects)
+		delete obj;
 }
 
 void PlayState::update(const float delta) {
@@ -46,6 +54,13 @@ void PlayState::update(const float delta) {
 		else if (score >= goal && goalEndgame) {
 			exit = loadNextLevel();
 		}
+	}
+
+	if (exit) {
+		std::cout << std::format("You got up to level {}!\n", curLevel);
+		std::cout << std::format("FINAL TOTAL SCORE: {}\n", totalScore + score);
+
+		getGame()->popState();
 	}
 
 	lastUpdate = SDL_GetTicks();
@@ -166,7 +181,7 @@ void PlayState::loadFLevel(int lev) {
 	}
 
 	// se aplica el color de fondo independientemente de si ha sido cambiado
-	//SDL_SetRenderDrawColor(renderer, bgcolor.r, bgcolor.g, bgcolor.b, SDL_ALPHA_OPAQUE);
+	SDL_SetRenderDrawColor(getGame()->getRenderer(), bgcolor.r, bgcolor.g, bgcolor.b, SDL_ALPHA_OPAQUE);
 
 	// se crean los objetos iniciales del juego
 	bow = new Bow(this,

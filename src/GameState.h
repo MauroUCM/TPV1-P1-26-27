@@ -10,7 +10,7 @@ class Game;
 class GameState
 {
 public:
-	GameState();
+	GameState(Game* gm);
 	virtual ~GameState() = default;
 
 	virtual void render() const;

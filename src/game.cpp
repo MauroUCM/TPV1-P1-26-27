@@ -6,11 +6,13 @@
 #include "texture.h"
 #include "SceneObject.h"
 
-#include "Balloon.h"
-#include "Bow.h"
-#include "Arrow.h"
-#include "Butterfly.h"
-#include "InfoBar.h"
+//#include "Balloon.h"
+//#include "Bow.h"
+//#include "Arrow.h"
+//#include "Butterfly.h"
+//#include "InfoBar.h"
+
+#include "PlayState.h"
 
 using namespace std;
 
@@ -76,6 +78,8 @@ Game::Game()
 
 	//// lectura del archivo y carga el nivel
 	//loadFLevel(1);
+
+	pushState(new PlayState(this));
 }
 
 Game::~Game() {
@@ -101,6 +105,9 @@ void Game::render() const {
 
 void Game::update(const float delta) {
 	GameStateMachine::update(delta);
+
+	if (empty()) exit = true;
+
 	//for (auto updt = _objs.begin(); updt != _objs.end(); ) {
 	//	if (!(*updt)->update(delta)) {
 	//		delete* updt;
