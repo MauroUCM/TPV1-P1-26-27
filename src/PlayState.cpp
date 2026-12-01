@@ -12,8 +12,6 @@
 #include "Butterfly.h"
 #include "InfoBar.h"
 
-constexpr const char* const WINDOW_TITLE = "Bow & Arrow 1.0";
-constexpr const char* IMAGE_ROOT = "../assets/images/";
 constexpr const char* LEVEL_ROOT = "../assets/levels/";
 constexpr const char* SAVE_LOC = "../saved.txt";
 
@@ -86,24 +84,6 @@ void PlayState::handleEvent(const SDL_Event& event) {
 	}
 
 	bow->handleEvent(event);
-}
-
-
-void PlayState::run() {
-	// bucle principal del juego
-	while (!exit) {
-		float currentTime = SDL_GetTicks();
-
-		//handleEvents();
-		update(currentTime - lastUpdate);
-		render();
-
-		float elapsedRun = SDL_GetTicks() - currentTime;
-		if (elapsedRun < Game::FRAME_PERIOD) SDL_Delay(Game::FRAME_PERIOD - elapsedRun);
-	}
-
-	std::cout << std::format("You got up to level {}!\n", curLevel);
-	std::cout << std::format("FINAL TOTAL SCORE: {}\n", totalScore + score);
 }
 
 bool PlayState::checkCollision(const Rectangle& rect) {

@@ -62,9 +62,8 @@ public:
 	SDL_Renderer* getRenderer() { return renderer; }
 	// Obtiene una textura por su nombre
 	Texture* getTexture(TextureName name) const;
-	// Ejecuta el bucle principal del juego
+	// Ejecuta el bucle principal
 	void run();
-
 };
 
 inline Texture*

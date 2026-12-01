@@ -61,9 +61,6 @@ public:
 	// devuelve el valor en puntos de los globos
 	int getBalPoints() const { return balPoints; };
 
-	// Ejecuta el bucle principal del juego
-	void run();
-
 	// suma 'num' a unclosableObjs
 	void addUnclosable(int num) { mustDelBfr += num; };
 
