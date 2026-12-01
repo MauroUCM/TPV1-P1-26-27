@@ -107,6 +107,9 @@ public:
 	Game();
 	~Game();
 
+	SDL_Window* getWindow() { return window; }
+	SDL_Renderer* getRenderer() { return renderer; }
+
 //	// spawnea un arrow
 //	void addArrow(const Vector2D<float>& pos);
 //

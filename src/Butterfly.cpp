@@ -6,7 +6,7 @@ Butterfly::Butterfly(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture
 
 Butterfly::Butterfly(GameState* gm, Vector2D<float> pos)
 	: MobileObject(gm, gm->getGame()->getTexture(Game::BUTTERFLY), new Rectangle(pos, BTF_SIZE)) {
-	_speed = SceneObject::getState()->generateRndInt(BTF_MIN_SPEED, BTF_MAX_SPEED) * SceneObject::getState()->SPEED_RATIO;
+	_speed = SceneObject::getState()->generateRndInt(BTF_MIN_SPEED, BTF_MAX_SPEED) * PlayState::SPEED_RATIO;
 	changeDirRnd();
 }
 
@@ -65,7 +65,7 @@ bool Butterfly::hit(const Rectangle& obj) {
 		_alive = false;
 		SceneObject::getState()->addScore(BTF_PENALTY, 1);
 		SceneObject::getState()->substractBtf();
-		_vel = { 0.0f, FALL_SPEED * SceneObject::getState()->SPEED_RATIO };
+		_vel = { 0.0f, FALL_SPEED * PlayState::SPEED_RATIO };
 	}
 	return false;
 }

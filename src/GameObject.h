@@ -1,6 +1,6 @@
 #pragma once
 #include <iostream>
-#include "gameState.h"
+#include "GameState.h"
 
 class GameObject
 {

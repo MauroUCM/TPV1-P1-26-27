@@ -3,7 +3,7 @@
 Bow::Bow(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(Game::BOW)) {}
 
 Bow::Bow(GameState* gm, Vector2D<float> pos, float speed)
-	:  MobileObject(gm, gm->getGame()->getTexture(Game::BOW), new Rectangle(pos, BOW_SIZE)), _speed(speed* SceneObject::getState()->SPEED_RATIO) {
+	:  MobileObject(gm, gm->getGame()->getTexture(Game::BOW), new Rectangle(pos, BOW_SIZE)), _speed(speed * PlayState::SPEED_RATIO) {
 	_armed = false;
 }
 

@@ -4,7 +4,7 @@ Balloon::Balloon(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(Gam
 
 Balloon::Balloon(GameState* gm, Vector2D<float> pos, float speed, int color)
 	: MobileObject(gm, gm->getGame()->getTexture(Game::BALLOONS), new Rectangle(pos, BALLOON_SIZE),
-		Vector2D(0.0f, 1.0f)* (speed* SceneObject::getState()->SPEED_RATIO)), _color(color) {
+		Vector2D(0.0f, 1.0f)* (speed * PlayState::SPEED_RATIO)), _color(color) {
 
 }
 

@@ -11,7 +11,7 @@ class GameState
 {
 public:
 	GameState();
-	~GameState() = default;
+	virtual ~GameState() = default;
 
 	virtual void render() const;
 	virtual void update(float delta);

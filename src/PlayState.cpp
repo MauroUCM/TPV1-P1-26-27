@@ -17,6 +17,14 @@ constexpr const char* IMAGE_ROOT = "../assets/images/";
 constexpr const char* LEVEL_ROOT = "../assets/levels/";
 constexpr const char* SAVE_LOC = "../saved.txt";
 
+PlayState::PlayState() : GameState(){
+
+}
+
+PlayState::~PlayState() {
+
+}
+
 void PlayState::update(const float delta) {
 	for (auto updt = _objs.begin(); updt != _objs.end(); ) {
 		if (!(*updt)->update(delta)) {
@@ -48,6 +56,11 @@ void PlayState::render() const {
 	for (SceneObject* rend : _objs) rend->render();
 
 }
+
+void PlayState::handleEvent(const SDL_Event& event) {
+	bow->handleEvent(event);
+}
+
 
 void PlayState::run() {
 	// bucle principal del juego

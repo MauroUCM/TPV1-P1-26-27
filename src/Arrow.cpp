@@ -6,7 +6,7 @@ Arrow::Arrow(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(Game::A
 
 Arrow::Arrow(GameState* gm, Vector2D<float> pos, float speed)
 : MobileObject(gm, gm->getGame()->getTexture(Game::ARROW), new Rectangle(pos, ARROW_SIZE * 5, ARROW_SIZE), 
-	Vector2D(speed* SceneObject::getState()->SPEED_RATIO, 0.0f)) {
+	Vector2D(speed * PlayState::SPEED_RATIO, 0.0f)) {
 	_colRec = Rectangle(pos + Vector2D((float)ARROW_SIZE * 4, 0.0f), ARROW_SIZE / 5, ARROW_SIZE / 3);
 	SceneObject::getState()->addUnclosable(1);
 }
