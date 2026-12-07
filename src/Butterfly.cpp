@@ -40,7 +40,11 @@ bool Butterfly::update(float delta) {
 
 		return true;
 	}
-	else return _rec->getTopLeftCorner().getY() < Game::WINDOW_HEIGHT;
+	else if (_rec->getTopLeftCorner().getY() < Game::WINDOW_HEIGHT) return true;
+	else {
+		getState()->removeObject(listIt);
+		return false;
+	}
 }
 
 void Butterfly::changeDirRnd() {

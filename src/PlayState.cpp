@@ -223,8 +223,7 @@ void PlayState::saveGame() {
 
 void PlayState::loadGame() {
 	// borrado de los objetos del juego antes de cargar los nuevos
-	for (GameObject* go : _scObjs) delete go;
-	_scObjs.clear();
+	clearObjects();
 
 	// archivo
 	std::ifstream savFile;
@@ -235,7 +234,7 @@ void PlayState::loadGame() {
 		>> score >> totalScore >> btflyEndgame >> goalEndgame;
 
 	// objetos/atributos especiales
-	_scObjs.push_back(new InfoBar(this));
+	addObject(new InfoBar(this));
 	SDL_SetRenderDrawColor(getGame()->getRenderer(), bgcolor.r, bgcolor.g, bgcolor.b, SDL_ALPHA_OPAQUE);
 
 	char aux;
@@ -281,5 +280,10 @@ void PlayState::addObject(SceneObject* obj) {
 
 void PlayState::removeObject(SceneObject::SceneObjIteraror it) {
 	_scObjs.erase(it);
+}
+
+void PlayState::clearObjects() {
+	GameState::clearObjects();
+	_scObjs.clear();
 }
 

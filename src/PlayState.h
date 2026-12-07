@@ -104,5 +104,8 @@ private:
 	// Elementos del juego
 	std::list<SceneObject*> _scObjs;
 	Bow* bow;
+
+protected:
+	void clearObjects() override;
 };
 

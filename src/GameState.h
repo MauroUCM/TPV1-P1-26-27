@@ -23,6 +23,8 @@ protected:
 	std::list<GameObject*> _gmObjs;
 	std::list<EventHandler*> _eventHandlers;
 
+	virtual void clearObjects();
+
 private:
 	Game* game;
 };

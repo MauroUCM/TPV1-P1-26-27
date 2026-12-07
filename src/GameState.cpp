@@ -21,6 +21,14 @@ void GameState::update(float delta) {
 		obj->update(delta);
 }
 
+void GameState::clearObjects() {
+	for (GameObject* obj : _gmObjs) {
+		delete obj;
+	}
+
+	_gmObjs.clear();
+}
+
 void GameState::handleEvent(const SDL_Event& event) {
 
 }

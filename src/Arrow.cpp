@@ -31,7 +31,11 @@ bool Arrow::update(float delta) {
 	}
 
 	// comprobacion de si sale de la escenea
-	if (_rec->getTopLeftCorner().getX() > Game::WINDOW_WIDTH) return false;
+	if (_rec->getTopLeftCorner().getX() > Game::WINDOW_WIDTH) 
+	{
+		getState()->removeObject(listIt);
+		return false;
+	} 
 	else return true;
 }
 

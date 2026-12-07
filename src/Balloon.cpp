@@ -26,7 +26,11 @@ bool Balloon::update(float delta) {
 		_timeSncLastFrame = 0;
 	}
 
-	return _animationState <= 6;
+	if (_animationState > 6) {
+		getState()->removeObject(listIt);
+		return false;
+	}
+	else return true;
 }
 
 // verifica si hay impacto
