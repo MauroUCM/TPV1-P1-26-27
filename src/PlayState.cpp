@@ -26,11 +26,6 @@ PlayState::PlayState(Game* gm) : GameState(gm), exit(false) {
 	loadFLevel(1);
 }
 
-//PlayState::~PlayState() {
-// 	for (GameObject* obj : _gameObjects)
-//		delete obj;
-//}
-
 void PlayState::update(const float delta) {
 	for (auto updt = _gmObjs.begin(); updt != _gmObjs.end(); ) {
 		if (!(*updt)->update(delta)) {
@@ -90,7 +85,7 @@ bool PlayState::checkCollision(const Rectangle& rect) {
 }
 
 void PlayState::addRndBalloon() {
-	_scObjs.push_back(new Balloon(
+	addObject(new Balloon(
 		this,
 		Vector2D(
 			(float)std::uniform_int_distribution<int>(Game::WINDOW_WIDTH / 3.0f, Game::WINDOW_WIDTH - BOW_SIZE)(rndGenerator),
@@ -98,24 +93,20 @@ void PlayState::addRndBalloon() {
 		-(float)std::uniform_int_distribution<int>(1, 5)(rndGenerator),
 		std::uniform_int_distribution<int>(0, 6)(rndGenerator)));
 
-	_gmObjs.push_back(_scObjs.back());
 	balElapsed = 0;
 }
 
 void PlayState::addRndButterfly() {
-	_scObjs.push_back(new Butterfly(
+	addObject(new Butterfly(
 		this,
 		Vector2D(
 			(float)std::uniform_int_distribution<int>(0, Game::WINDOW_WIDTH - BTF_SIZE)(rndGenerator),
 			(float)std::uniform_int_distribution<int>(0, Game::WINDOW_HEIGHT - BTF_SIZE)(rndGenerator))));
-	_gmObjs.push_back(_scObjs.back());
-
 }
 
 void PlayState::addArrow(const Vector2D<float>& pos) {
 	nArrows--;
-	_scObjs.push_back(new Arrow(this, pos, DEFAULT_ARROW_SPEED));
-	_gmObjs.push_back(_scObjs.back());
+	addObject(new Arrow(this, pos, DEFAULT_ARROW_SPEED));
 }
 
 void PlayState::loadFLevel(int lev) {
@@ -271,7 +262,7 @@ void PlayState::loadGame() {
 
 		if (auxObj != nullptr) {
 			auxObj->load(savFile);
-			_scObjs.push_back(auxObj);
+			addObject(auxObj);
 		}
 	}
 
@@ -279,3 +270,16 @@ void PlayState::loadGame() {
 
 	std::cout << "Partida cargada con exito\n";
 }
+
+void PlayState::addObject(SceneObject* obj) {
+	// se añaden a sus respectivas listas
+	_gmObjs.push_back(obj);
+	_scObjs.push_back(obj);
+    
+	obj->setListIterator(std::prev(_scObjs.end()));
+}
+
+void PlayState::removeObject(SceneObject::SceneObjIteraror it) {
+	_scObjs.erase(it);
+}
+

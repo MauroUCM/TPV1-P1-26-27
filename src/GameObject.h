@@ -13,7 +13,7 @@ public:
 	virtual void load(std::istream& in) = 0;
 
 protected:
-	GameObject(GameState* gm) : _gm(gm) {};
+	GameObject(GameState* gm) : _gameState(gm) {};
 
-	GameState* _gm;
+	GameState* _gameState;
 };
