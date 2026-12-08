@@ -64,6 +64,8 @@ void PlayState::render() const {
 }
 
 void PlayState::handleEvent(const SDL_Event& event) {
+	GameState::handleEvent(event);
+
 	if (event.type == SDL_EVENT_KEY_DOWN && event.key.mod & SDL_KMOD_CTRL) {
 		switch (event.key.key)
 		{
@@ -73,10 +75,11 @@ void PlayState::handleEvent(const SDL_Event& event) {
 		case SDLK_S:
 			saveGame();
 			break;
+		case SDLK_K:	// cheat para saltar al siguiente nivel
+			exit = loadNextLevel();
+			break;
 		}
 	}
-
-	bow->handleEvent(event);
 }
 
 bool PlayState::checkCollision(const Rectangle& rect) {
@@ -110,8 +113,7 @@ void PlayState::addArrow(const Vector2D<float>& pos) {
 }
 
 void PlayState::loadFLevel(int lev) {
-	for (GameObject* go : _scObjs) delete go;
-	_scObjs.clear();
+	clearObjects();
 
 	curLevel = lev;
 	totalScore += score;
@@ -169,13 +171,15 @@ void PlayState::loadFLevel(int lev) {
 	SDL_SetRenderDrawColor(getGame()->getRenderer(), bgcolor.r, bgcolor.g, bgcolor.b, SDL_ALPHA_OPAQUE);
 
 	// se crean los objetos iniciales del juego
-	bow = new Bow(this,
+	auto* bw = new Bow(this,
 		Vector2D<float>(
 			Game::WINDOW_WIDTH / 16,
 			Game::WINDOW_HEIGHT / 2),
 		7.0f);
-	_scObjs.push_back(bow);
-	_gmObjs.push_back(bow);
+	addObject(bw);
+	_scObjs.push_back(bw);
+	_eventHdr.push_back(bw);
+
 	_gmObjs.push_back(new InfoBar(this));
 	for (int i = 0; i < currentBtfly; i++) addRndButterfly();
 }

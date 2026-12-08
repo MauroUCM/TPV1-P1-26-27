@@ -1,5 +1,6 @@
 #include "GameState.h"
 #include "GameObject.h"
+#include "EventHandler.h"
 #include "game.h"
 
 GameState::GameState(Game* gm) : game(gm) {
@@ -22,13 +23,14 @@ void GameState::update(float delta) {
 }
 
 void GameState::clearObjects() {
-	for (GameObject* obj : _gmObjs) {
+	for (GameObject* obj : _gmObjs)
 		delete obj;
-	}
 
 	_gmObjs.clear();
+	_eventHdr.clear();
 }
 
 void GameState::handleEvent(const SDL_Event& event) {
-
+	for (auto* evHdr : _eventHdr)
+		evHdr->handleEvent(event);
 }

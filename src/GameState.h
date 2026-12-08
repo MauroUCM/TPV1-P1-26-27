@@ -21,7 +21,7 @@ public:
 
 protected:
 	std::list<GameObject*> _gmObjs;
-	std::list<EventHandler*> _eventHandlers;
+	std::list<EventHandler*> _eventHdr;
 
 	virtual void clearObjects();
 

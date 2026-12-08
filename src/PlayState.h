@@ -67,10 +67,11 @@ public:
 	// Genera un int aleatorio
 	int generateRndInt(int min, int max);
 
-	void addObject(SceneObject* obj);
+	// Elimina el iterador de la lista de objetos
 	void removeObject(std::list<SceneObject*>::iterator it);
 
 private:
+	void addObject(SceneObject* obj);
 	void addRndBalloon();
 	void addRndButterfly();
 
