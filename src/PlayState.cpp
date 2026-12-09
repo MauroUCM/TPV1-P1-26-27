@@ -216,7 +216,7 @@ void PlayState::saveGame() {
 		<< balDelay << " " << bgcolor << " " << score << " " << totalScore << " "
 		<< btflyEndgame << " " << goalEndgame << "\n";
 
-	for (GameObject* sav : _scObjs) {
+	for (auto* sav : _scObjs) {
 		sav->save(savFile);
 	}
 

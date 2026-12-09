@@ -6,6 +6,7 @@
 #include "texture.h"
 
 #include "PlayState.h"
+#include "MainMenuState.h"
 
 using namespace std;
 
@@ -29,6 +30,14 @@ constexpr array<TextureSpec, SDLApplication::NUM_TEXTURES> textureList{
 	TextureSpec{"rewards.png", 10, 8},	
 	TextureSpec{"butterfly.png", 4, 10},
 	TextureSpec{"menuBackground.png"},
+	TextureSpec{"texts/cargarPartida.png"},
+	TextureSpec{"texts/continuar.png"},
+	TextureSpec{"texts/guardarPartida.png"},
+	TextureSpec{"texts/nivel.png"},
+	TextureSpec{"texts/nuevaPartida.png"},
+	TextureSpec{"texts/puntuacion.png"},
+	TextureSpec{"texts/salir.png"},
+	TextureSpec{"texts/volverAlMenu.png"},
 };
 
 SDLApplication::SDLApplication()

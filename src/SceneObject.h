@@ -16,8 +16,8 @@ public:
 	void setListIterator(SceneObjIteraror it) { listIt = it; }
 	SceneObjIteraror getListIterator() { return listIt; }
 
-	void save(std::ostream& out) override;
-	void load(std::istream& in) override;
+	virtual void save(std::ostream& out);
+	virtual void load(std::istream& in);
 
 	// de normal devuelve false, cada objeto debe reconfigurarlo en su clase
 	virtual bool hit(const Rectangle&) { return false; };

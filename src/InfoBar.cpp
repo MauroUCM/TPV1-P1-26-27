@@ -11,10 +11,13 @@ InfoBar::~InfoBar() {
 }
 
 void InfoBar::render() const {
-	int arrows = getState()->getArrows();
+	if (_text != nullptr) {
+		int arrows = getState()->getArrows();
 
-	// el renderizado se repite cuantas veces flechas haya en game 
-	for (int i = 0; i < arrows; i++) {
-		_text->render(_rec->moved(_sepDist * (float)i).to_sdl(), -90);
+		// el renderizado se repite cuantas veces flechas haya en game 
+		for (int i = 0; i < arrows; i++) {
+			_text->render(_rec->moved(_sepDist * (float)i).to_sdl(), -90);
+		}
 	}
 }
+
