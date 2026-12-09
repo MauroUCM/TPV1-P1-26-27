@@ -10,8 +10,7 @@ public:
 	using SceneObjIteraror = std::list<SceneObject*>::iterator;
 
 	SceneObject(GameState* gm, Texture* text);
-	SceneObject(GameState* gm, Texture* text, Rectangle* rec);
-	~SceneObject();
+	SceneObject(GameState* gm, Texture* text, Rectangle rec);
 
 	void setListIterator(SceneObjIteraror it) { listIt = it; }
 	SceneObjIteraror getListIterator() { return listIt; }
@@ -23,7 +22,7 @@ public:
 	virtual bool hit(const Rectangle&) { return false; };
 
 protected:
-	Rectangle* _rec;
+	Rectangle _rec;
 	Texture* _text;
 	SceneObjIteraror listIt;
 

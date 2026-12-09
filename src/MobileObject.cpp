@@ -2,13 +2,13 @@
 
 MobileObject::MobileObject(GameState* gm, Texture* text) : SceneObject(gm, text) {}
 
-MobileObject::MobileObject(GameState* gm, Texture* text, Rectangle* rec, Vector2D<float> vel)
+MobileObject::MobileObject(GameState* gm, Texture* text, Rectangle rec, Vector2D<float> vel)
 : SceneObject(gm, text, rec), _vel(vel) {
 
 }
 
 bool MobileObject::update(float delta) {
-	_rec->move(_vel * delta);
+	_rec.move(_vel * delta);
 
 	return true;
 }

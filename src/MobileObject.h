@@ -5,7 +5,7 @@ class MobileObject : public SceneObject
 {
 public:
 	MobileObject(GameState* gm, Texture* text);
-	MobileObject(GameState* gm, Texture* text, Rectangle* rec, Vector2D<float> vel = { 0.0f, 0.0f });
+	MobileObject(GameState* gm, Texture* text, Rectangle rec, Vector2D<float> vel = { 0.0f, 0.0f });
 
 	bool update(float delta) override;
 

@@ -8,13 +8,12 @@ class Label : public GameObject
 {
 public:
 	Label(GameState* gm, Vector2D<float> pos);
-	~Label();
 	
 	void render() const override;
-	virtual bool update(float delta) override {};
+	virtual bool update(float delta) override { return true; };
 
 private:
 	Texture* _text;
-	Rectangle* _rec;
+	Rectangle _rec;
 
 };

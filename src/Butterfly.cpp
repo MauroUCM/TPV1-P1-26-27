@@ -5,14 +5,14 @@
 Butterfly::Butterfly(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(SDLApplication::BUTTERFLY)) {}
 
 Butterfly::Butterfly(GameState* gm, Vector2D<float> pos)
-	: MobileObject(gm, gm->getGame()->getTexture(SDLApplication::BUTTERFLY), new Rectangle(pos, BTF_SIZE)) {
+	: MobileObject(gm, gm->getGame()->getTexture(SDLApplication::BUTTERFLY), Rectangle(pos, BTF_SIZE)) {
 	_speed = SceneObject::getState()->generateRndInt(BTF_MIN_SPEED, BTF_MAX_SPEED) * PlayState::SPEED_RATIO;
 	changeDirRnd();
 }
 
 void Butterfly::render() const {
 	if (_text != nullptr) {
-		_text->renderFrame(_rec->to_sdl(), _animState, _animFrame);
+		_text->renderFrame(_rec.to_sdl(), _animState, _animFrame);
 	}
 }
 
@@ -40,7 +40,7 @@ bool Butterfly::update(float delta) {
 
 		return true;
 	}
-	else if (_rec->getTopLeftCorner().getY() < SDLApplication::WINDOW_HEIGHT) return true;
+	else if (_rec.getTopLeftCorner().getY() < SDLApplication::WINDOW_HEIGHT) return true;
 	else {
 		getState()->removeObject(listIt);
 		return false;
@@ -65,7 +65,7 @@ void Butterfly::changeDirRnd() {
 }
 
 bool Butterfly::hit(const Rectangle& obj) {
-	if (_rec->hasIntersection(obj) && _alive) {
+	if (_rec.hasIntersection(obj) && _alive) {
 		_alive = false;
 		SceneObject::getState()->addScore(BTF_PENALTY, 1);
 		SceneObject::getState()->substractBtf();
@@ -76,24 +76,24 @@ bool Butterfly::hit(const Rectangle& obj) {
 
 void Butterfly::manageLimits() {
 	if (_vel.getX() >= 0) {	// en el eje X
-		if (_rec->getTopLeftCorner().getX() + BTF_SIZE >= SDLApplication::WINDOW_WIDTH) {
+		if (_rec.getTopLeftCorner().getX() + BTF_SIZE >= SDLApplication::WINDOW_WIDTH) {
 			_vel.setX(-_vel.getX());
 			_animState = TURNING_LEFT;
 			_animFrame = 0;
 		}
 	}
 	else {
-		if (_rec->getTopLeftCorner().getX() <= 0) {
+		if (_rec.getTopLeftCorner().getX() <= 0) {
 			_vel.setX(-_vel.getX());
 			_animState = TURNING_RIGHT;
 			_animFrame = 0;
 		}
 	}
 	if (_vel.getY() >= 0) {	// en el eje Y
-		if (_rec->getTopLeftCorner().getY() + BTF_SIZE >= SDLApplication::WINDOW_HEIGHT) _vel.setY(-_vel.getY());
+		if (_rec.getTopLeftCorner().getY() + BTF_SIZE >= SDLApplication::WINDOW_HEIGHT) _vel.setY(-_vel.getY());
 	}
 	else {
-		if (_rec->getTopLeftCorner().getY() <= 0) _vel.setY(-_vel.getY());
+		if (_rec.getTopLeftCorner().getY() <= 0) _vel.setY(-_vel.getY());
 	}
 }
 

@@ -3,25 +3,25 @@
 Bow::Bow(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(SDLApplication::BOW)) {}
 
 Bow::Bow(GameState* gm, Vector2D<float> pos, float speed)
-	:  MobileObject(gm, gm->getGame()->getTexture(SDLApplication::BOW), new Rectangle(pos, BOW_SIZE)), _speed(speed * PlayState::SPEED_RATIO) {
+	:  MobileObject(gm, gm->getGame()->getTexture(SDLApplication::BOW), Rectangle(pos, BOW_SIZE)), _speed(speed * PlayState::SPEED_RATIO) {
 	_armed = false;
 }
 
 void Bow::render() const {
 	if (_text != nullptr) {
-		if(_armed) _text->renderFrame(_rec->to_sdl(), 0, 0);
-		else _text->renderFrame(_rec->to_sdl(), 0, 1);
+		if(_armed) _text->renderFrame(_rec.to_sdl(), 0, 0);
+		else _text->renderFrame(_rec.to_sdl(), 0, 1);
 	}
 }
 
 bool Bow::update(float delta) {
-	if (_rec->getTopLeftCorner().getY() < 0) {
+	if (_rec.getTopLeftCorner().getY() < 0) {
 		_vel = Vector2D<float>(0.0f, 0.0f);
-		_rec->moveToY(0.0f);
+		_rec.moveToY(0.0f);
 	}
-	else if (_rec->getTopLeftCorner().getY() > SDLApplication::WINDOW_HEIGHT - BOW_SIZE) {
+	else if (_rec.getTopLeftCorner().getY() > SDLApplication::WINDOW_HEIGHT - BOW_SIZE) {
 		_vel = Vector2D<float>(0.0f, 0.0f);
-		_rec->moveToY(SDLApplication::WINDOW_HEIGHT - BOW_SIZE);
+		_rec.moveToY(SDLApplication::WINDOW_HEIGHT - BOW_SIZE);
 	}
 
 	MobileObject::update(delta);
@@ -35,10 +35,10 @@ void Bow::handleEvent(const SDL_Event& event) {
 		switch (event.key.key)
 		{
 		case SDLK_DOWN:
-			if (_rec->getTopLeftCorner().getY() < SDLApplication::WINDOW_HEIGHT - _rec->getHeight()) _vel.setY(_speed);
+			if (_rec.getTopLeftCorner().getY() < SDLApplication::WINDOW_HEIGHT - _rec.getHeight()) _vel.setY(_speed);
 			break;
 		case SDLK_UP:
-			if (_rec->getTopLeftCorner().getY() > 0) _vel.setY(-_speed);
+			if (_rec.getTopLeftCorner().getY() > 0) _vel.setY(-_speed);
 			break;
 		case SDLK_LEFT:
 			if(SceneObject::getState()->getArrows() > 0) _armed = true;
@@ -67,7 +67,7 @@ void Bow::handleEvent(const SDL_Event& event) {
 void Bow::shoot() {
 	if (_armed) {
 		_armed = false;
-		SceneObject::getState()->addArrow(_rec->getTopLeftCorner() + Vector2D(0.0f, (float)BOW_SIZE / 2));
+		SceneObject::getState()->addArrow(_rec.getTopLeftCorner() + Vector2D(0.0f, (float)BOW_SIZE / 2));
 	}
 }
 

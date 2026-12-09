@@ -9,14 +9,13 @@ class InfoBar : public GameObject
 {
 public:
 	InfoBar(GameState* gm);
-	~InfoBar();
 
 	void render() const override;
 	bool update(float delta) override { return true; };
 
 private:
 	const Vector2D<float> _sepDist = { ICON_SIZE * 2, 0.0f };
-	Rectangle* _rec;
+	Rectangle _rec;
 	Texture* _text;
 
 	PlayState* getState() const { return static_cast<PlayState*>(_gameState); };
