@@ -9,11 +9,6 @@ SceneObject::SceneObject(GameState* gm, Texture* text, Rectangle* rec)
 
 SceneObject::~SceneObject() {
 	delete _rec;
-	//getState()->removeObject(listIt);
-}
-
-bool SceneObject::hit(const Rectangle& rec) {
-	return false;
 }
 
 void SceneObject::save(std::ostream& out) {

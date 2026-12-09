@@ -240,14 +240,15 @@ void PlayState::loadGame() {
 	// objetos/atributos especiales
 	addObject(new InfoBar(this));
 	SDL_SetRenderDrawColor(getGame()->getRenderer(), bgcolor.r, bgcolor.g, bgcolor.b, SDL_ALPHA_OPAQUE);
+	Bow* bowAux;
 
 	char aux;
 	SceneObject* auxObj;
 	while (savFile >> aux) {
 		switch (aux) {
 		case 'B':	// Bow
-			bow = new Bow(this);
-			auxObj = bow;
+			auxObj = bowAux = new Bow(this);
+			_eventHdr.push_back(bowAux);
 			break;
 		case 'U':	// Butterfly
 			auxObj = new Butterfly(this);

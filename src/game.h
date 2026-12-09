@@ -4,6 +4,7 @@
 #include <SDL3/SDL.h>
 #include <array>
 #include <istream>
+#include <format>
 #include "rectangle.h"
 #include "gameStateMachine.h"
 

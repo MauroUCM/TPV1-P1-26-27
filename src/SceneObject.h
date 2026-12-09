@@ -13,17 +13,14 @@ public:
 	SceneObject(GameState* gm, Texture* text, Rectangle* rec);
 	~SceneObject();
 
-	virtual void render() const override = 0;
-	virtual bool update(float delta) override = 0;
-
 	void setListIterator(SceneObjIteraror it) { listIt = it; }
 	SceneObjIteraror getListIterator() { return listIt; }
 
-	virtual void save(std::ostream& out) override;
-	virtual void load(std::istream& in) override;
+	void save(std::ostream& out) override;
+	void load(std::istream& in) override;
 
-	// de normal devuelve false, cada objeto debe configurarlo en su clase
-	virtual bool hit(const Rectangle&);
+	// de normal devuelve false, cada objeto debe reconfigurarlo en su clase
+	virtual bool hit(const Rectangle&) { return false; };
 
 protected:
 	Rectangle* _rec;
