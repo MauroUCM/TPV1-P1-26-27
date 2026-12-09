@@ -18,8 +18,13 @@ void GameState::render() const {
 }
 
 void GameState::update(float delta) {
-	for (GameObject* obj : _gmObjs)
-		obj->update(delta);
+	for (auto updt = _gmObjs.begin(); updt != _gmObjs.end(); ) {
+		if (!(*updt)->update(delta)) {
+			delete* updt;
+			updt = _gmObjs.erase(updt);
+		}
+		else updt++;
+	}
 }
 
 void GameState::clearObjects() {

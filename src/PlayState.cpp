@@ -27,13 +27,7 @@ PlayState::PlayState(SDLApplication* gm) : GameState(gm), exit(false) {
 }
 
 void PlayState::update(const float delta) {
-	for (auto updt = _gmObjs.begin(); updt != _gmObjs.end(); ) {
-		if (!(*updt)->update(delta)) {
-			delete* updt;
-			updt = _gmObjs.erase(updt);
-		}
-		else updt++;
-	}
+	GameState::update(delta);
 
 	// generación de globos
 	balElapsed += delta;
@@ -59,13 +53,10 @@ void PlayState::update(const float delta) {
 	lastUpdate = SDL_GetTicks();
 }
 
-void PlayState::render() const {
-	for (auto* rend : _gmObjs) rend->render();
-}
-
 void PlayState::handleEvent(const SDL_Event& event) {
 	GameState::handleEvent(event);
 
+	// eventos del estado
 	if (event.type == SDL_EVENT_KEY_DOWN && event.key.mod & SDL_KMOD_CTRL) {
 		switch (event.key.key)
 		{
