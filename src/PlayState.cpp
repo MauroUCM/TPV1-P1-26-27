@@ -15,7 +15,7 @@
 constexpr const char* LEVEL_ROOT = "../assets/levels/";
 constexpr const char* SAVE_LOC = "../saved.txt";
 
-PlayState::PlayState(Game* gm) : GameState(gm), exit(false) {
+PlayState::PlayState(SDLApplication* gm) : GameState(gm), exit(false) {
 	// Inicializacion de variables internas
 	rndGenerator = std::mt19937_64(std::random_device()());
 	lastUpdate = SDL_GetTicks();
@@ -91,8 +91,8 @@ void PlayState::addRndBalloon() {
 	addObject(new Balloon(
 		this,
 		Vector2D(
-			(float)std::uniform_int_distribution<int>(Game::WINDOW_WIDTH / 3.0f, Game::WINDOW_WIDTH - BOW_SIZE)(rndGenerator),
-			(float)Game::WINDOW_HEIGHT),
+			(float)std::uniform_int_distribution<int>(SDLApplication::WINDOW_WIDTH / 3.0f, SDLApplication::WINDOW_WIDTH - BOW_SIZE)(rndGenerator),
+			(float)SDLApplication::WINDOW_HEIGHT),
 		-(float)std::uniform_int_distribution<int>(1, 5)(rndGenerator),
 		std::uniform_int_distribution<int>(0, 6)(rndGenerator)));
 
@@ -103,8 +103,8 @@ void PlayState::addRndButterfly() {
 	addObject(new Butterfly(
 		this,
 		Vector2D(
-			(float)std::uniform_int_distribution<int>(0, Game::WINDOW_WIDTH - BTF_SIZE)(rndGenerator),
-			(float)std::uniform_int_distribution<int>(0, Game::WINDOW_HEIGHT - BTF_SIZE)(rndGenerator))));
+			(float)std::uniform_int_distribution<int>(0, SDLApplication::WINDOW_WIDTH - BTF_SIZE)(rndGenerator),
+			(float)std::uniform_int_distribution<int>(0, SDLApplication::WINDOW_HEIGHT - BTF_SIZE)(rndGenerator))));
 }
 
 void PlayState::addArrow(const Vector2D<float>& pos) {
@@ -173,8 +173,8 @@ void PlayState::loadFLevel(int lev) {
 	// se crean los objetos iniciales del juego
 	auto* bw = new Bow(this,
 		Vector2D<float>(
-			Game::WINDOW_WIDTH / 16,
-			Game::WINDOW_HEIGHT / 2),
+			SDLApplication::WINDOW_WIDTH / 16,
+			SDLApplication::WINDOW_HEIGHT / 2),
 		7.0f);
 	addObject(bw);
 	_scObjs.push_back(bw);

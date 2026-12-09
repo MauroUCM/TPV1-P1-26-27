@@ -5,19 +5,19 @@
 // anticipadas
 class EventHandler;
 class GameObject;
-class Game;
+class SDLApplication;
 
 class GameState
 {
 public:
-	GameState(Game* gm);
+	GameState(SDLApplication* gm);
 	virtual ~GameState();
 
 	virtual void render() const;
 	virtual void update(float delta);
 	virtual void handleEvent(const SDL_Event& event);
 
-	Game* getGame() const { return game; };
+	SDLApplication* getGame() const { return game; };
 
 protected:
 	std::list<GameObject*> _gmObjs;
@@ -26,6 +26,6 @@ protected:
 	virtual void clearObjects();
 
 private:
-	Game* game;
+	SDLApplication* game;
 };
 

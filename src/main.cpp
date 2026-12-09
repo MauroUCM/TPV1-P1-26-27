@@ -5,11 +5,11 @@
 // Plantilla de proyecto con SDL
 //
 
-#include "game.h"
+#include "SDLApplication.h"
 
 int main(int argc, char* argv[])
 {
-	Game().run();
+	SDLApplication().run();
 
 	// TODO: manejar excepciones
 

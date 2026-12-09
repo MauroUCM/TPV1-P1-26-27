@@ -1,4 +1,4 @@
-#include "game.h"
+#include "SDLApplication.h"
 #include <string>
 #include <SDL3_image/SDL_image.h>
 #include <fstream>
@@ -22,7 +22,7 @@ struct TextureSpec
 	int ncols = 1;
 };
 
-constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
+constexpr array<TextureSpec, SDLApplication::NUM_TEXTURES> textureList{
 	TextureSpec{"bow.png", 1, 2},
 	TextureSpec{"arrow.png"},
 	TextureSpec{"balloons.png", 7 , 6},
@@ -30,7 +30,7 @@ constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 	TextureSpec{"butterfly.png", 4, 10},
 };
 
-Game::Game()
+SDLApplication::SDLApplication()
   : exit(false)
 {
 	// Carga SDL y crea la ventana con su renderizador
@@ -64,7 +64,7 @@ Game::Game()
 	pushState(new PlayState(this));
 }
 
-Game::~Game() {
+SDLApplication::~SDLApplication() {
 	// Liberacion de la memoria reservada
 	for (Texture* tex : textures) delete tex;
 
@@ -74,7 +74,7 @@ Game::~Game() {
 	SDL_Quit();
 }
 
-void Game::render() const {
+void SDLApplication::render() const {
 	SDL_RenderClear(renderer);
 
 	GameStateMachine::render();
@@ -82,7 +82,7 @@ void Game::render() const {
 	SDL_RenderPresent(renderer);
 }
 
-void Game::update(const float delta) {
+void SDLApplication::update(const float delta) {
 	GameStateMachine::update(delta);
 
 	if (empty()) exit = true;
@@ -90,7 +90,7 @@ void Game::update(const float delta) {
 	lastUpdate = SDL_GetTicks();
 }
 
-void Game::run() {
+void SDLApplication::run() {
 	while (!exit) {
 		float currentTime = SDL_GetTicks();
 
@@ -100,7 +100,7 @@ void Game::run() {
 	}
 }
 
-void Game::handleEvents() {
+void SDLApplication::handleEvents() {
 	SDL_Event event;
 
 	// Only quit is handled directly, everything else is delegated

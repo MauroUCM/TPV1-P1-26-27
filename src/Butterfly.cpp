@@ -2,10 +2,10 @@
 #include <cmath>
 #include <numbers>
 
-Butterfly::Butterfly(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(Game::BUTTERFLY)) {}
+Butterfly::Butterfly(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(SDLApplication::BUTTERFLY)) {}
 
 Butterfly::Butterfly(GameState* gm, Vector2D<float> pos)
-	: MobileObject(gm, gm->getGame()->getTexture(Game::BUTTERFLY), new Rectangle(pos, BTF_SIZE)) {
+	: MobileObject(gm, gm->getGame()->getTexture(SDLApplication::BUTTERFLY), new Rectangle(pos, BTF_SIZE)) {
 	_speed = SceneObject::getState()->generateRndInt(BTF_MIN_SPEED, BTF_MAX_SPEED) * PlayState::SPEED_RATIO;
 	changeDirRnd();
 }
@@ -28,7 +28,7 @@ bool Butterfly::update(float delta) {
 		if (_timeSncLastDirChng >= _nextDirChange) changeDirRnd();
 
 		// animacion
-		if (_timeSncLastFrame >= Game::ANIM_FRAMES_RATE) {
+		if (_timeSncLastFrame >= SDLApplication::ANIM_FRAMES_RATE) {
 			_animFrame++;
 			_timeSncLastFrame = 0;
 			if (_animFrame >= _text->getNumColumns()) {
@@ -40,7 +40,7 @@ bool Butterfly::update(float delta) {
 
 		return true;
 	}
-	else if (_rec->getTopLeftCorner().getY() < Game::WINDOW_HEIGHT) return true;
+	else if (_rec->getTopLeftCorner().getY() < SDLApplication::WINDOW_HEIGHT) return true;
 	else {
 		getState()->removeObject(listIt);
 		return false;
@@ -76,7 +76,7 @@ bool Butterfly::hit(const Rectangle& obj) {
 
 void Butterfly::manageLimits() {
 	if (_vel.getX() >= 0) {	// en el eje X
-		if (_rec->getTopLeftCorner().getX() + BTF_SIZE >= Game::WINDOW_WIDTH) {
+		if (_rec->getTopLeftCorner().getX() + BTF_SIZE >= SDLApplication::WINDOW_WIDTH) {
 			_vel.setX(-_vel.getX());
 			_animState = TURNING_LEFT;
 			_animFrame = 0;
@@ -90,7 +90,7 @@ void Butterfly::manageLimits() {
 		}
 	}
 	if (_vel.getY() >= 0) {	// en el eje Y
-		if (_rec->getTopLeftCorner().getY() + BTF_SIZE >= Game::WINDOW_HEIGHT) _vel.setY(-_vel.getY());
+		if (_rec->getTopLeftCorner().getY() + BTF_SIZE >= SDLApplication::WINDOW_HEIGHT) _vel.setY(-_vel.getY());
 	}
 	else {
 		if (_rec->getTopLeftCorner().getY() <= 0) _vel.setY(-_vel.getY());

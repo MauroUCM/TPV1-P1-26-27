@@ -1,9 +1,9 @@
 #include "Balloon.h"
 
-Balloon::Balloon(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(Game::BALLOONS)) {}
+Balloon::Balloon(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(SDLApplication::BALLOONS)) {}
 
 Balloon::Balloon(GameState* gm, Vector2D<float> pos, float speed, int color)
-	: MobileObject(gm, gm->getGame()->getTexture(Game::BALLOONS), new Rectangle(pos, BALLOON_SIZE),
+	: MobileObject(gm, gm->getGame()->getTexture(SDLApplication::BALLOONS), new Rectangle(pos, BALLOON_SIZE),
 		Vector2D(0.0f, 1.0f)* (speed * PlayState::SPEED_RATIO)), _color(color) {
 
 }
@@ -21,7 +21,7 @@ bool Balloon::update(float delta) {
 	if (_rec->getTopLeftCorner().getY() < -BALLOON_SIZE) _alive = false;
 
 	// animacion (la de morir mas que nada)
-	if (!_alive && _timeSncLastFrame >= Game::ANIM_FRAMES_RATE) {
+	if (!_alive && _timeSncLastFrame >= SDLApplication::ANIM_FRAMES_RATE) {
 		_animationState++;
 		_timeSncLastFrame = 0;
 	}

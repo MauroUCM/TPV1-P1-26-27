@@ -8,7 +8,7 @@
 #include <list>
 
 #include "rectangle.h"
-#include "game.h"
+#include "SDLApplication.h"
 
 // Declaraciones anticipadas
 class Texture;
@@ -37,7 +37,7 @@ public:
 		}
 	};
 
-	PlayState(Game* gm);
+	PlayState(SDLApplication* gm);
 
 	void render() const override;
 	void update(float delta) override;

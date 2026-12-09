@@ -14,7 +14,7 @@ class Texture;
 /**
  * Clase principal del juego.
  */
-class Game : private GameStateMachine
+class SDLApplication : private GameStateMachine
 {
 public:
 	// Número de actualizaciones por segundo
@@ -54,8 +54,8 @@ private:
 	float lastUpdate;
 
 public:
-	Game();
-	~Game();
+	SDLApplication();
+	~SDLApplication();
 
 	// Obtiene un puntero a la ventana
 	SDL_Window* getWindow() { return window; }
@@ -68,7 +68,7 @@ public:
 };
 
 inline Texture*
-Game::getTexture(TextureName name) const
+SDLApplication::getTexture(TextureName name) const
 {
 	return textures[name];
 }

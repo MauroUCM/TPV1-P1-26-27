@@ -1,9 +1,9 @@
 #include "GameState.h"
 #include "GameObject.h"
 #include "EventHandler.h"
-#include "game.h"
+#include "SDLApplication.h"
 
-GameState::GameState(Game* gm) : game(gm) {
+GameState::GameState(SDLApplication* gm) : game(gm) {
 
 }
 

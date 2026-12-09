@@ -1,7 +1,7 @@
 #include "InfoBar.h"
 
 InfoBar::InfoBar(GameState* gm)
-	: SceneObject(gm, gm->getGame()->getTexture(Game::ARROW), new Rectangle(Vector2D(0.0f, ICON_SIZE * 2), ICON_SIZE * 5, ICON_SIZE)) {
+	: SceneObject(gm, gm->getGame()->getTexture(SDLApplication::ARROW), new Rectangle(Vector2D(0.0f, ICON_SIZE * 2), ICON_SIZE * 5, ICON_SIZE)) {
 
 }
 
