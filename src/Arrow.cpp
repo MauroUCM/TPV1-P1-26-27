@@ -1,7 +1,7 @@
 #include "Arrow.h"
 
 Arrow::Arrow(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(SDLApplication::ARROW)) {
-
+	SceneObject::getState()->addUnclosable(1);
 }
 
 Arrow::Arrow(GameState* gm, Vector2D<float> pos, float speed)
@@ -48,4 +48,5 @@ void Arrow::save(std::ostream& out) {
 void Arrow::load(std::istream& in) {
 	MobileObject::load(in);
 	in >> scoreMult;
+	_colRec = Rectangle(_rec->getTopLeftCorner() + Vector2D((float)ARROW_SIZE * 4, 0.0f), ARROW_SIZE / 5, ARROW_SIZE / 3);
 }

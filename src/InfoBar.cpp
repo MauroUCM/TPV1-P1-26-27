@@ -1,12 +1,17 @@
 #include "InfoBar.h"
+#include "texture.h"
 
-InfoBar::InfoBar(GameState* gm)
-	: SceneObject(gm, gm->getGame()->getTexture(SDLApplication::ARROW), new Rectangle(Vector2D(0.0f, ICON_SIZE * 2), ICON_SIZE * 5, ICON_SIZE)) {
+InfoBar::InfoBar(GameState* gm) : GameObject(gm) {
+	_text = gm->getGame()->getTexture(SDLApplication::ARROW);
+	_rec = new Rectangle(Vector2D(0.0f, ICON_SIZE * 2), ICON_SIZE * 5, ICON_SIZE);
+}
 
+InfoBar::~InfoBar() {
+	delete _rec;
 }
 
 void InfoBar::render() const {
-	int arrows = SceneObject::getState()->getArrows();
+	int arrows = getState()->getArrows();
 
 	// el renderizado se repite cuantas veces flechas haya en game 
 	for (int i = 0; i < arrows; i++) {

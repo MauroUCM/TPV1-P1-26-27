@@ -34,7 +34,8 @@ public:
 		BALLOONS,
 		REWARDS,
 		BUTTERFLY,
-		NUM_TEXTURES
+		BACKGROUND,
+		NUM_TEXTURES,
 	};
 
 	using GameStateMachine::pushState;

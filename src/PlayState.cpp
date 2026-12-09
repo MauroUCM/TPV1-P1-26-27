@@ -238,10 +238,11 @@ void PlayState::loadGame() {
 		>> score >> totalScore >> btflyEndgame >> goalEndgame;
 
 	// objetos/atributos especiales
-	addObject(new InfoBar(this));
+	_gmObjs.push_back(new InfoBar(this));
 	SDL_SetRenderDrawColor(getGame()->getRenderer(), bgcolor.r, bgcolor.g, bgcolor.b, SDL_ALPHA_OPAQUE);
-	Bow* bowAux;
+	mustDelBfr = 0;
 
+	Bow* bowAux;
 	char aux;
 	SceneObject* auxObj;
 	while (savFile >> aux) {
