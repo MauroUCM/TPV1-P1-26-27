@@ -1,4 +1,5 @@
 #pragma once
+#include<iostream>
 #include "GameState.h"
 #include "texture.h"
 
@@ -11,7 +12,12 @@ public:
 	//virtual void update(float delta);
 	//virtual void handleEvent(const SDL_Event& event);
 
+
 private:
+	void newGame();
+	void loadGame();
+	void exitGame();
+
 	Texture* _backgr;
 };
 

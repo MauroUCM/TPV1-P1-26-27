@@ -22,6 +22,8 @@ public:
 	static constexpr float SPEED_RATIO = 0.1f;
 	// Velocidad de las flechas
 	static constexpr float DEFAULT_ARROW_SPEED = 10.0f;
+	// Velocidad por defecto de los balloons
+	static constexpr float DEFAULT_BALLOON_SPEED = 0.2f;
 
 	// struct para colores RGB
 	struct RGBColor
@@ -37,7 +39,7 @@ public:
 		}
 	};
 
-	PlayState(SDLApplication* gm);
+	PlayState(SDLApplication* gm, bool isNewGame);
 
 	void update(float delta) override;
 	void handleEvent(const SDL_Event& event) override;
@@ -87,7 +89,8 @@ private:
 		balPoints = 1,
 		goal = 10,
 		curLevel = 0;
-	float balDelay = 500;
+	float balDelay = 500,
+		balSpeed = DEFAULT_BALLOON_SPEED;
 	RGBColor bgcolor = { 44, 168, 94 };
 	long score = 0,
 		totalScore = 0;

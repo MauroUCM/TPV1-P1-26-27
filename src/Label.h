@@ -7,13 +7,15 @@
 class Label : public GameObject
 {
 public:
-	Label(GameState* gm, Vector2D<float> pos);
+	Label(GameState* gm, Texture* text, Vector2D<float> pos);
 	
 	void render() const override;
-	virtual bool update(float delta) override { return true; };
+	virtual bool update(float delta) override;
+
+protected:
+	Rectangle _rec;
 
 private:
 	Texture* _text;
-	Rectangle _rec;
 
 };

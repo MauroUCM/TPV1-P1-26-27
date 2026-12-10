@@ -71,7 +71,7 @@ SDLApplication::SDLApplication()
 	// Configura que se pueden utilizar capas translúcidas
 	SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
 
-	pushState(new PlayState(this));
+	pushState(new MainMenuState(this));
 }
 
 SDLApplication::~SDLApplication() {

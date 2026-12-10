@@ -15,7 +15,7 @@
 constexpr const char* LEVEL_ROOT = "../assets/levels/";
 constexpr const char* SAVE_LOC = "../saved.txt";
 
-PlayState::PlayState(SDLApplication* gm) : GameState(gm), exit(false) {
+PlayState::PlayState(SDLApplication* gm, bool isNewGame) : GameState(gm), exit(false) {
 	// Inicializacion de variables internas
 	rndGenerator = std::mt19937_64(std::random_device()());
 	lastUpdate = SDL_GetTicks();
@@ -111,6 +111,7 @@ void PlayState::loadFLevel(int lev) {
 	score = 0;
 	btflyEndgame = false;
 	currentBtfly = 0;
+	balSpeed = DEFAULT_BALLOON_SPEED;
 
 	// Lectura del archivo
 	try {
@@ -138,6 +139,10 @@ void PlayState::loadFLevel(int lev) {
 			else if (key == "balpoints") {	// puntos por globo
 				levelIn >> aux;
 				balPoints = aux;
+			}
+			else if (key == "balspeed") {	// velocidad maxima del globo
+				levelIn >> aux;
+				balSpeed = aux;
 			}
 			else if (key == "goal") {		// meta de puntos
 				levelIn >> aux;
@@ -205,7 +210,7 @@ void PlayState::saveGame() {
 	// atributos del game
 	savFile << nArrows << " " << balPoints << " " << goal << " " << curLevel << " "
 		<< balDelay << " " << bgcolor << " " << score << " " << totalScore << " "
-		<< btflyEndgame << " " << goalEndgame << "\n";
+		<< btflyEndgame << " " << goalEndgame << " " << balSpeed << "\n";
 
 	for (auto* sav : _scObjs) {
 		sav->save(savFile);
@@ -226,7 +231,7 @@ void PlayState::loadGame() {
 
 	// atributos del game
 	savFile >> nArrows >> balPoints >> goal >> curLevel >> balDelay >> bgcolor
-		>> score >> totalScore >> btflyEndgame >> goalEndgame;
+		>> score >> totalScore >> btflyEndgame >> goalEndgame >> balSpeed;
 
 	// objetos/atributos especiales
 	_gmObjs.push_back(new InfoBar(this));
