@@ -3,6 +3,8 @@
 #include "Label.h"
 #include "EventHandler.h"
 
+const SDL_Color DEFAULT_HOVER_COLOR = { 0, 0, 0, 255 };
+
 class Button : public Label, public EventHandler
 {
 public:
@@ -17,5 +19,7 @@ public:
 	void connect(Callback cb) { _callbck = cb; };
 	
 private:
+	bool isMouseHovering;
+
 	Callback _callbck;
 };

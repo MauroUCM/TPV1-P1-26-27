@@ -14,8 +14,5 @@ public:
 
 protected:
 	Rectangle _rec;
-
-private:
 	Texture* _text;
-
 };
