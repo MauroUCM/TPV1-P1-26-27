@@ -9,9 +9,6 @@ public:
 	MainMenuState(SDLApplication* gm);
 
 	virtual void render() const;
-	//virtual void update(float delta);
-	//virtual void handleEvent(const SDL_Event& event);
-
 
 private:
 	void newGame();

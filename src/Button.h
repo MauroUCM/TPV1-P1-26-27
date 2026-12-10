@@ -14,10 +14,8 @@ public:
 	bool update(float delta) override;
 	void handleEvent(const SDL_Event& event) override;
 
-	
 	void connect(Callback cb) { _callbck = cb; };
 	
 private:
 	Callback _callbck;
-
 };

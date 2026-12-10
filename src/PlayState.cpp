@@ -23,7 +23,8 @@ PlayState::PlayState(SDLApplication* gm, bool isNewGame) : GameState(gm), exit(f
 	mustDelBfr = 0;
 
 	// Lectura del archivo y carga el nivel
-	loadFLevel(1);
+	if (isNewGame) loadFLevel(1);
+	else loadGame();
 }
 
 void PlayState::update(const float delta) {
@@ -112,6 +113,7 @@ void PlayState::loadFLevel(int lev) {
 	btflyEndgame = false;
 	currentBtfly = 0;
 	balSpeed = DEFAULT_BALLOON_SPEED;
+	goal = 0;
 
 	// Lectura del archivo
 	try {
@@ -210,7 +212,7 @@ void PlayState::saveGame() {
 	// atributos del game
 	savFile << nArrows << " " << balPoints << " " << goal << " " << curLevel << " "
 		<< balDelay << " " << bgcolor << " " << score << " " << totalScore << " "
-		<< btflyEndgame << " " << goalEndgame << " " << balSpeed << "\n";
+		<< btflyEndgame << " " << goalEndgame << " " << balSpeed << " " << currentBtfly << "\n";
 
 	for (auto* sav : _scObjs) {
 		sav->save(savFile);
@@ -231,7 +233,7 @@ void PlayState::loadGame() {
 
 	// atributos del game
 	savFile >> nArrows >> balPoints >> goal >> curLevel >> balDelay >> bgcolor
-		>> score >> totalScore >> btflyEndgame >> goalEndgame >> balSpeed;
+		>> score >> totalScore >> btflyEndgame >> goalEndgame >> balSpeed >> currentBtfly;
 
 	// objetos/atributos especiales
 	_gmObjs.push_back(new InfoBar(this));

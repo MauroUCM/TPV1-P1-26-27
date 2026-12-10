@@ -10,7 +10,6 @@ void Button::render() const {
 
 bool Button::update(float delta) {
 	return Label::update(delta);
-	
 }
 
 void Button::handleEvent(const SDL_Event& event) {

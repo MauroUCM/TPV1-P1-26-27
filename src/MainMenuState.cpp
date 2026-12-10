@@ -35,11 +35,11 @@ void MainMenuState::render() const {
 }
 
 void MainMenuState::newGame() {
-	getGame()->replaceState(new PlayState(getGame(), false));
+	getGame()->replaceState(new PlayState(getGame(), true));
 }
 
 void MainMenuState::loadGame() {
-	getGame()->replaceState(new PlayState(getGame(), true));
+	getGame()->replaceState(new PlayState(getGame(), false));
 }
 
 void MainMenuState::exitGame() { 
