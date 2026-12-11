@@ -10,7 +10,7 @@ PauseState::PauseState(SDLApplication* gm) : GameState(gm) {
 	_gmObjs.push_back(aux);
 	_eventHdr.push_back(aux);
 
-	// boton para guardar TODO
+	// boton para guardar
 	aux = new Button(this, getGame()->getTexture(SDLApplication::LBSAVE),
 		{ SDLApplication::WINDOW_WIDTH / 2 , (SDLApplication::WINDOW_HEIGHT / 10) * 4 });
 	aux->connect([this]() {getGame()->saveGame(); });

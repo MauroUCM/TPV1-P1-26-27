@@ -11,6 +11,7 @@
 #include "Arrow.h"
 #include "Butterfly.h"
 #include "InfoBar.h"
+#include "EndState.h"
 
 constexpr const char* LEVEL_ROOT = "../assets/levels/";
 constexpr const char* SAVE_LOC = "../saved.txt";
@@ -48,7 +49,7 @@ void PlayState::update(const float delta) {
 		std::cout << std::format("You got up to level {}!\n", curLevel);
 		std::cout << std::format("FINAL TOTAL SCORE: {}\n", totalScore + score);
 
-		getGame()->popState();
+		getGame()->replaceState(new EndState(getGame(), curLevel, score));
 	}
 
 	lastUpdate = SDL_GetTicks();
