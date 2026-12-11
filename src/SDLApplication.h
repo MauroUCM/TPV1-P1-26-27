@@ -42,7 +42,7 @@ public:
 		LBNEW_GAME,
 		LBSCORE,
 		LBEXIT,
-		LBGO_BACK_MENU,
+		LBBACK_MENU,
 		NUM_TEXTURES,
 	};
 
@@ -74,6 +74,13 @@ public:
 	Texture* getTexture(TextureName name) const;
 	// Ejecuta el bucle principal
 	void run();
+
+	void newGame();
+	void loadGame();
+	void saveGame();
+	void pauseGame();
+	void exitGame();
+	void backToMenu();
 };
 
 inline Texture*

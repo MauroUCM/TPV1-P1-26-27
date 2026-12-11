@@ -7,6 +7,7 @@
 
 #include "PlayState.h"
 #include "MainMenuState.h"
+#include "PauseState.h"
 
 using namespace std;
 
@@ -120,4 +121,32 @@ void SDLApplication::handleEvents() {
 
 		GameStateMachine::handleEvent(event);
 	}
+}
+
+void SDLApplication::newGame() {
+	replaceState(new PlayState(this, true));
+}
+
+void SDLApplication::loadGame() {
+	replaceState(new PlayState(this, false));
+}
+
+void SDLApplication::saveGame() {
+	
+}
+
+void SDLApplication::exitGame() {
+	exit = true;
+}
+
+void SDLApplication::pauseGame() {
+	pushState(new PauseState(this));
+}
+
+void SDLApplication::backToMenu() {
+	while (!empty())
+	{
+		popState();
+	}
+	pushState(new MainMenuState(this));
 }

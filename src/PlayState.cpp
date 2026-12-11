@@ -58,19 +58,26 @@ void PlayState::handleEvent(const SDL_Event& event) {
 	GameState::handleEvent(event);
 
 	// eventos del estado
-	if (event.type == SDL_EVENT_KEY_DOWN && event.key.mod & SDL_KMOD_CTRL) {
+	if (event.type == SDL_EVENT_KEY_DOWN) {
 		switch (event.key.key)
 		{
-		case SDLK_O:
-			loadGame();
-			break;
-		case SDLK_S:
-			saveGame();
-			break;
-		case SDLK_K:	// cheat para saltar al siguiente nivel
-			exit = loadNextLevel();
+		case SDLK_ESCAPE:
+			getGame()->pauseGame();
 			break;
 		}
+
+		if (event.key.mod & SDL_KMOD_CTRL) {
+			switch (event.key.key)
+			{
+			case SDLK_O:
+				loadGame();
+				break;
+			case SDLK_S:
+				saveGame();
+				break;
+			}
+		}
+
 	}
 }
 
