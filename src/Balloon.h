@@ -2,6 +2,7 @@
 #include "MobileObject.h"
 
 constexpr int BALLOON_SIZE = 100;
+constexpr int REWARD_CHANCE = 30;
 
 class Balloon : public MobileObject
 {

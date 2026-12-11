@@ -13,7 +13,7 @@ public:
 	SceneObject(GameState* gm, Texture* text, Rectangle rec);
 
 	void setListIterator(SceneObjIteraror it) { listIt = it; }
-	SceneObjIteraror getListIterator() { return listIt; }
+	SceneObjIteraror getListIterator() const { return listIt; }
 
 	virtual void save(std::ostream& out);
 	virtual void load(std::istream& in);

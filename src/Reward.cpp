@@ -6,6 +6,9 @@ Reward::Reward(GameState* gm, Vector2D<float> pos, int typ)
 	: MobileObject(gm, gm->getGame()->getTexture(SDLApplication::REWARDS)), _type(typ) {
 	_rec = Rectangle(pos, REWARD_SIZE * _text->getAspectRatio(), REWARD_SIZE);
 	_vel = { 0.0f, REWARD_DEFAULT_SPEED * PlayState::SPEED_RATIO };
+
+	if (_type == RANDOM)
+		_type = getState()->generateRndInt(1, RANDOM) - 1;
 }
 
 void Reward::render() const {
@@ -28,6 +31,8 @@ bool Reward::update(float delta) {
 		getState()->removeObject(listIt);
 		return false;
 	} 
+	
+	return true;
 }
 
 void Reward::save(std::ostream& out) {
@@ -39,4 +44,8 @@ void Reward::save(std::ostream& out) {
 void Reward::load(std::istream& in) {
 	MobileObject::load(in);
 	in >> _type;
+}
+
+bool Reward::hit(const Rectangle& obj) {
+	return true;
 }

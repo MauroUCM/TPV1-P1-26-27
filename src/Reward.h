@@ -22,7 +22,7 @@ public:
 	void save(std::ostream& out) override;
 	void load(std::istream& in) override;
 
-	//bool hit(const Rectangle& obj) override;
+	bool hit(const Rectangle& obj) override;
 
 private:
 	// atributos

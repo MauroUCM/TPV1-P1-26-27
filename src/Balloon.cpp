@@ -38,7 +38,8 @@ bool Balloon::update(float delta) {
 bool Balloon::hit(const Rectangle& obj) {
 	if (_rec.hasIntersection(obj) && _alive) {
 		_alive = false;
-		getState()->spawnReward(_rec.getTopLeftCorner());
+		if(getState()->generateRndInt(0, 100) < REWARD_CHANCE)
+			getState()->spawnReward(_rec.getTopLeftCorner());
 		return true;
 	}
 	else return false;
