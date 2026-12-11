@@ -18,6 +18,7 @@ bool Balloon::update(float delta) {
 	MobileObject::update(delta);
 	_timeSncLastFrame += delta;
 
+	// se elimina si sale de la pantalla
 	if (_rec.getTopLeftCorner().getY() < -BALLOON_SIZE) _alive = false;
 
 	// animacion (la de morir mas que nada)
@@ -26,7 +27,7 @@ bool Balloon::update(float delta) {
 		_timeSncLastFrame = 0;
 	}
 
-	if (_animationState > 6) {
+	if (_animationState >= _text->getNumColumns()) {
 		getState()->removeObject(listIt);
 		return false;
 	}
@@ -37,6 +38,7 @@ bool Balloon::update(float delta) {
 bool Balloon::hit(const Rectangle& obj) {
 	if (_rec.hasIntersection(obj) && _alive) {
 		_alive = false;
+		getState()->spawnReward(_rec.getTopLeftCorner());
 		return true;
 	}
 	else return false;

@@ -6,12 +6,13 @@
 #include "texture.h"
 #include "SceneObject.h"
 
+#include "EndState.h"
+#include "InfoBar.h"
 #include "Balloon.h"
 #include "Bow.h"
 #include "Arrow.h"
 #include "Butterfly.h"
-#include "InfoBar.h"
-#include "EndState.h"
+#include "Reward.h"
 
 constexpr const char* LEVEL_ROOT = "../assets/levels/";
 constexpr const char* SAVE_LOC = "../saved.txt";
@@ -266,6 +267,9 @@ void PlayState::loadGame() {
 		case 'L':	// Balloon
 			auxObj = new Balloon(this);
 			break;
+		case 'R':	// Reward
+			auxObj = new Reward(this);
+			break;
 		default:
 			auxObj = nullptr;
 			std::cout << "Error en el cargado, cabecera no reconocida.";
@@ -297,5 +301,9 @@ void PlayState::removeObject(SceneObject::SceneObjIteraror it) {
 void PlayState::clearObjects() {
 	GameState::clearObjects();
 	_scObjs.clear();
+}
+
+void PlayState::spawnReward(Vector2D<float> pos) {
+	addObject(new Reward(this, pos));
 }
 

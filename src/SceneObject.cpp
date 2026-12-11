@@ -13,8 +13,7 @@ void SceneObject::save(std::ostream& out) {
 }
 
 void SceneObject::load(std::istream& in) {
-	float x, y;
-	int w, h;
+	float x, y, w, h;
 	in >> x >> y >> w >> h;
 	_rec = Rectangle({x, y}, w, h);
 }

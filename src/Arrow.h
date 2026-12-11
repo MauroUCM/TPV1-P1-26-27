@@ -13,8 +13,8 @@ public:
 	void render() const override;
 	bool update(float delta) override;
 
-	virtual void save(std::ostream& out) override;
-	virtual void load(std::istream& in) override;
+	void save(std::ostream& out) override;
+	void load(std::istream& in) override;
 
 private:
 	Rectangle _colRec;

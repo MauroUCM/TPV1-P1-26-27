@@ -71,6 +71,9 @@ public:
 	// Elimina el iterador de la lista de objetos
 	void removeObject(std::list<SceneObject*>::iterator it);
 
+	// Spawn rewards
+	void spawnReward(Vector2D<float> pos);
+
 private:
 	void addObject(SceneObject* obj);
 	void addRndBalloon();
