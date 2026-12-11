@@ -67,7 +67,7 @@ void Bow::handleEvent(const SDL_Event& event) {
 void Bow::shoot() {
 	if (_armed) {
 		_armed = false;
-		SceneObject::getState()->addArrow(_rec.getTopLeftCorner() + Vector2D(0.0f, (float)BOW_SIZE / 2));
+		SceneObject::getState()->spawnArrow(_rec.getTopLeftCorner() + Vector2D(0.0f, (float)BOW_SIZE / 2));
 	}
 }
 

@@ -4,7 +4,7 @@ Reward::Reward(GameState* gm) : MobileObject(gm, gm->getGame()->getTexture(SDLAp
 
 Reward::Reward(GameState* gm, Vector2D<float> pos, int typ)
 	: MobileObject(gm, gm->getGame()->getTexture(SDLApplication::REWARDS)), _type(typ) {
-	_rec = Rectangle(pos, REWARD_SIZE * _text->getAspectRatio(), REWARD_SIZE);
+	_rec = Rectangle(pos, REWARD_SIZE * 2, REWARD_SIZE);
 	_vel = { 0.0f, REWARD_DEFAULT_SPEED * PlayState::SPEED_RATIO };
 
 	if (_type == RANDOM)
@@ -28,11 +28,12 @@ bool Reward::update(float delta) {
 
 	// se elimina si sale de la pantalla
 	if (_rec.getTopLeftCorner().getY() >= SDLApplication::WINDOW_HEIGHT) {
-		getState()->removeObject(listIt);
-		return false;
+		_alive = false;
 	} 
 	
-	return true;
+	if(!_alive) getState()->removeObject(listIt);
+
+	return _alive;
 }
 
 void Reward::save(std::ostream& out) {
@@ -47,5 +48,19 @@ void Reward::load(std::istream& in) {
 }
 
 bool Reward::hit(const Rectangle& obj) {
-	return true;
+	if (_rec.hasIntersection(obj) && _alive) {
+		_alive = false;
+
+		switch (_type)
+		{
+		case LEVEL_UP:
+			getState()->ActivateNextLevel();
+			break;
+		case EXTRA_ARROWS:
+			getState()->addArrow(NUM_ARROWS_RELOAD);
+			break;
+		}
+	}
+	
+	return false;
 }

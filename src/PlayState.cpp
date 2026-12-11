@@ -45,6 +45,7 @@ void PlayState::update(const float delta) {
 			exit = loadNextLevel();
 		}
 	}
+	if (mustLoadNextLev && goalEndgame) exit = loadNextLevel();
 
 	if (exit) {
 		std::cout << std::format("You got up to level {}!\n", curLevel);
@@ -79,7 +80,6 @@ void PlayState::handleEvent(const SDL_Event& event) {
 				break;
 			}
 		}
-
 	}
 }
 
@@ -108,7 +108,7 @@ void PlayState::addRndButterfly() {
 			(float)std::uniform_int_distribution<int>(0, SDLApplication::WINDOW_HEIGHT - BTF_SIZE)(rndGenerator))));
 }
 
-void PlayState::addArrow(const Vector2D<float>& pos) {
+void PlayState::spawnArrow(const Vector2D<float>& pos) {
 	nArrows--;
 	addObject(new Arrow(this, pos, DEFAULT_ARROW_SPEED));
 }
@@ -123,6 +123,8 @@ void PlayState::loadFLevel(int lev) {
 	currentBtfly = 0;
 	balSpeed = DEFAULT_BALLOON_SPEED;
 	goal = 0;
+	goalEndgame = false;
+	mustLoadNextLev = false;
 
 	// Lectura del archivo
 	try {

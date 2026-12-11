@@ -45,7 +45,10 @@ public:
 	void handleEvent(const SDL_Event& event) override;
 
 	// spawnea un arrow
-	void addArrow(const Vector2D<float>& pos);
+	void spawnArrow(const Vector2D<float>& pos);
+
+	// añade num arrows a la reserva
+	void addArrow(int num) { nArrows += num; }
 
 	// devuelve el numero de flechas restantes
 	const int& getArrows() const { return nArrows; };
@@ -74,6 +77,9 @@ public:
 	// Spawn rewards
 	void spawnReward(Vector2D<float> pos);
 
+	// hace que el siguiente nivel sea cargado en el proximo update
+	void ActivateNextLevel() { mustLoadNextLev = true; }
+
 private:
 	void addObject(SceneObject* obj);
 	void addRndBalloon();
@@ -98,7 +104,8 @@ private:
 	long score = 0,
 		totalScore = 0;
 	bool btflyEndgame = false,
-		goalEndgame = true;
+		goalEndgame = true,
+		mustLoadNextLev = false;
 
 	// Variables internas
 	std::mt19937_64 rndGenerator;

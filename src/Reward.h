@@ -3,6 +3,7 @@
 
 const float REWARD_SIZE = 20;
 const float REWARD_DEFAULT_SPEED = 2.0f;
+const int NUM_ARROWS_RELOAD = 3;
 
 class Reward : public MobileObject
 {
@@ -31,6 +32,6 @@ private:
 	// variables internas
 	int _animationState = 0;
 	int _timeSncLastFrame = 0;
-
+	bool _alive = true;
 };
 
