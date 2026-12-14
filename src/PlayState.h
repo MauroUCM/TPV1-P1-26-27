@@ -9,10 +9,10 @@
 
 #include "rectangle.h"
 #include "SDLApplication.h"
+#include "fileDialog.h"
 
 // Declaraciones anticipadas
 class Texture;
-class Bow;
 class SceneObject;
 
 class PlayState : public GameState
@@ -40,6 +40,7 @@ public:
 	};
 
 	PlayState(SDLApplication* gm, bool isNewGame);
+	~PlayState();
 
 	void update(float delta) override;
 	void handleEvent(const SDL_Event& event) override;
@@ -80,6 +81,10 @@ public:
 	// hace que el siguiente nivel sea cargado en el proximo update
 	void ActivateNextLevel() { mustLoadNextLev = true; }
 
+	// Save y load
+	void saveFile(std::string dir);
+	void loadFile(std::string dir);
+
 private:
 	void addObject(SceneObject* obj);
 	void addRndBalloon();
@@ -88,8 +93,8 @@ private:
 	void loadFLevel(int level);
 	bool loadNextLevel();
 
-	void saveGame();
-	void loadGame();
+	void quickSave();
+	void quickLoad();
 
 	bool exit;
 
@@ -116,6 +121,7 @@ private:
 
 	// Elementos del juego
 	std::list<SceneObject*> _scObjs;
+	FileDialog* _fileDlg;
 
 protected:
 	void clearObjects() override;

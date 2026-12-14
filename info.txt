@@ -2,6 +2,9 @@ Mauro Martínez Montes
 
 Notas:
 - Reward hereda MobileObject en vez de SceneObject porque el update iba a ser igual y me ahorro redundancia.
+- El fileDialog no lo pude empujar en la lista de objetos del estado porque me daba problemas ya que al cargar una partida se borraban todos los objetos y el callback daba error de lectura.
+- SaveGame en SDL_Game usa un static_cast porque no tenia otra forma de acceder al PlayState desde otro estado.
+- No me dio tiempo a añadir el mostrar la puntuación y el nivel al final del juego aunque la EndGameScene guarda esa información.
 
 Opcionales hechos:
 - Ninguna

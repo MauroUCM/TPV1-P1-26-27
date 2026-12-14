@@ -15,7 +15,7 @@
 #include "Reward.h"
 
 constexpr const char* LEVEL_ROOT = "../assets/levels/";
-constexpr const char* SAVE_LOC = "../saved.txt";
+constexpr const char* QUICK_SAVE_LOC = "../quicksave.txt";
 
 PlayState::PlayState(SDLApplication* gm, bool isNewGame) : GameState(gm), exit(false) {
 	// Inicializacion de variables internas
@@ -24,13 +24,20 @@ PlayState::PlayState(SDLApplication* gm, bool isNewGame) : GameState(gm), exit(f
 	balElapsed = 0;
 	mustDelBfr = 0;
 
+	_fileDlg = new FileDialog(this, " ");
+
 	// Lectura del archivo y carga el nivel
 	if (isNewGame) loadFLevel(1);
-	else loadGame();
+	else _fileDlg->openFile([this](std::string fl) { loadFile(fl); });
+}
+
+PlayState::~PlayState() {
+	delete _fileDlg;
 }
 
 void PlayState::update(const float delta) {
 	GameState::update(delta);
+	_fileDlg->update(delta);
 
 	// generación de globos
 	balElapsed += delta;
@@ -73,10 +80,10 @@ void PlayState::handleEvent(const SDL_Event& event) {
 			switch (event.key.key)
 			{
 			case SDLK_O:
-				loadGame();
+				quickLoad();
 				break;
 			case SDLK_S:
-				saveGame();
+				quickSave();
 				break;
 			}
 		}
@@ -216,9 +223,9 @@ int PlayState::generateRndInt(int min, int max) {
 	return std::uniform_int_distribution<int>(min, max)(rndGenerator);
 }
 
-void PlayState::saveGame() {
+void PlayState::saveFile(std::string dir) {
 	std::ofstream savFile;
-	savFile.open(SAVE_LOC);
+	savFile.open(dir);
 
 	// atributos del game
 	savFile << nArrows << " " << balPoints << " " << goal << " " << curLevel << " "
@@ -234,13 +241,13 @@ void PlayState::saveGame() {
 	std::cout << "Partida guardada\n";
 }
 
-void PlayState::loadGame() {
+void PlayState::loadFile(std::string dir) {
 	// borrado de los objetos del juego antes de cargar los nuevos
 	clearObjects();
 
 	// archivo
 	std::ifstream savFile;
-	savFile.open(SAVE_LOC);
+	savFile.open(dir);
 
 	// atributos del game
 	savFile >> nArrows >> balPoints >> goal >> curLevel >> balDelay >> bgcolor
@@ -309,3 +316,10 @@ void PlayState::spawnReward(Vector2D<float> pos) {
 	addObject(new Reward(this, pos));
 }
 
+void PlayState::quickSave() {
+	saveFile(QUICK_SAVE_LOC);
+}
+
+void PlayState::quickLoad() {
+	loadFile(QUICK_SAVE_LOC);
+}

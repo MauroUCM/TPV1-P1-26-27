@@ -41,6 +41,9 @@ public:
 	void update(float delta);
 	void render() const;
 	void handleEvent(const SDL_Event& event);
+
+	// Getter del estado (esto no se deberia llamar nunca lvd)
+	GameState& getState() { return *gameStates.top(); }
 };
 
 inline void

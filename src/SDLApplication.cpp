@@ -128,11 +128,14 @@ void SDLApplication::newGame() {
 }
 
 void SDLApplication::loadGame() {
-	replaceState(new PlayState(this, false));
+	while (!empty()) popState();
+	pushState(new PlayState(this, false));
 }
 
-void SDLApplication::saveGame() {
-	
+// Static cast peligroso, llamar solo cuando se sabe con certeza que el PlayState es el siguiente estado
+void SDLApplication::saveGame(std::string dir) {
+	popState();
+	static_cast<PlayState&>(getState()).saveFile(dir);
 }
 
 void SDLApplication::exitGame() {
@@ -144,9 +147,6 @@ void SDLApplication::pauseGame() {
 }
 
 void SDLApplication::backToMenu() {
-	while (!empty())
-	{
-		popState();
-	}
+	while (!empty()) popState();
 	pushState(new MainMenuState(this));
 }

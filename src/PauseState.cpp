@@ -3,6 +3,8 @@
 #include "Button.h"
 
 PauseState::PauseState(SDLApplication* gm) : GameState(gm) {
+	_fileDlg = new FileDialog(this, "");
+
 	// boton para continuar
 	auto* aux = new Button(this, getGame()->getTexture(SDLApplication::LBCONTINUE),
 		{ SDLApplication::WINDOW_WIDTH / 2 , (SDLApplication::WINDOW_HEIGHT / 10) * 2 });
@@ -10,14 +12,14 @@ PauseState::PauseState(SDLApplication* gm) : GameState(gm) {
 	_gmObjs.push_back(aux);
 	_eventHdr.push_back(aux);
 
-	// boton para guardar
+	// boton para guardar partida (no consigo hacerlo)
 	aux = new Button(this, getGame()->getTexture(SDLApplication::LBSAVE),
 		{ SDLApplication::WINDOW_WIDTH / 2 , (SDLApplication::WINDOW_HEIGHT / 10) * 4 });
-	aux->connect([this]() {getGame()->saveGame(); });
+	aux->connect([this]() {_fileDlg->saveFile([this](std::string fl) { getGame()->saveGame(fl); }); });
 	_gmObjs.push_back(aux);
 	_eventHdr.push_back(aux);
 
-	// boton para cargar partida TODO
+	// boton para cargar partida
 	aux = new Button(this, getGame()->getTexture(SDLApplication::LBLOAD),
 		{ SDLApplication::WINDOW_WIDTH / 2 , (SDLApplication::WINDOW_HEIGHT / 10) * 5 });
 	aux->connect([this]() {getGame()->loadGame(); });
@@ -39,8 +41,17 @@ PauseState::PauseState(SDLApplication* gm) : GameState(gm) {
 	_eventHdr.push_back(aux);
 }
 
+PauseState::~PauseState() {
+	delete _fileDlg;
+}
+
 void PauseState::render() const {
 	GameState::render();
+}
+
+void PauseState::update(float delta){
+	GameState::update(delta);
+	_fileDlg->update(delta);
 }
 
 void PauseState::resumeGame() {

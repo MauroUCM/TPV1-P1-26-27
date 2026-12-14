@@ -77,7 +77,7 @@ public:
 
 	void newGame();
 	void loadGame();
-	void saveGame();
+	void saveGame(std::string dir);
 	void pauseGame();
 	void exitGame();
 	void backToMenu();
